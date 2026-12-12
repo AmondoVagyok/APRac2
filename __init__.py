@@ -242,6 +242,8 @@ class Rac2World(World):
             "nanotech_xp_multiplier",
             "weapon_xp_multiplier",
             "extra_spaceship_challenge_locations",
+            "extra_arena_challenge_locations",
+            "extra_hoverbike_race_locations",
             "extend_weapon_progression",
             "glitch_logic_difficulty",
             "victory_conditions",
