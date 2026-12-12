@@ -13,7 +13,7 @@ if TYPE_CHECKING:
 
 def get_classification(item: ItemData, options: Rac2Options = None) -> ItemClassification:
     if options is not None:
-        if options.glitch_logic_difficulty >= GLITCH_LOGIC_HARD and item == Items.CHARGE_BOOTS:
+        if options.glitch_logic_difficulty >= GLITCH_LOGIC_MEDIUM and item == Items.CHARGE_BOOTS:
             return ItemClassification.progression
         if VictoryConditions.get_all_platinum_bolts in options.victory_conditions and item == Items.PLATINUM_BOLT:
             return ItemClassification.progression
