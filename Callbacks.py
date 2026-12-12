@@ -243,7 +243,6 @@ def process_arena_text(manager: TextManager, ctx: 'Rac2Context'):
                 or (i == 1 and ctx.current_planet == Rac2Planet.Maktar_Nebula)):
                 text = wrap_for_arena_menu(data.challenge_descriptions[i] + f"{COLOR_WHITE} - No reward for first completion")
                 manager.inject(data.challenge_description_offsets[i], text)
-                continue
         return
 
     for i in range(len(data.challenge_locations)):
