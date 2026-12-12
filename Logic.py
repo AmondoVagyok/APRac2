@@ -892,15 +892,15 @@ def damosel_frozen_mountain_pb_rule(state: CollectionState, player: int) -> bool
 
     if options.glitch_logic_difficulty >= GLITCH_LOGIC_HARD:
         # grind on train rails and wrench jump
-        if (can_charge(state, player)
-                and can_grind(state, player)):
+        # can walk on frozen water to skip grind boots
+        if can_charge(state, player):
             return True
 
     if options.glitch_logic_difficulty >= GLITCH_LOGIC_MEDIUM:
         # double jumps
+        # grind boots skip
         if (can_swingshot(state, player)
-                and can_thermanate(state, player)
-                and can_grind(state, player)):
+                and can_thermanate(state, player)):
             return True
 
     return False
