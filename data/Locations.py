@@ -108,6 +108,26 @@ BARLOW_INVENTOR = LocationData(40, "Barlow: Inventor - Thermanator", barlow_inve
 BARLOW_HOVERBIKE_RACE_TRANSMISSION = LocationData(41, "Barlow: Hoverbike Race Transmission", barlow_overbike_race_rule)
 BARLOW_HOVERBIKE_RACE_PB = LocationData(42, "Barlow: Hoverbike Race - Platinum Bolt", barlow_overbike_race_rule)
 BARLOW_HOUND_CAVE_PB = LocationData(43, "Barlow: Hound Cave - Platinum Bolt", barlow_hound_cave_pb_rule)
+BARLOW_HOVERBIKE_RACE_2 = LocationData(
+    241, "Barlow: Hoverbike Race - Intermediate Circuit",
+    checked_flag_address=lambda ram: ram.barlow_hoverbike_victories + 0x1,
+    enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
+)
+BARLOW_HOVERBIKE_RACE_3 = LocationData(
+    242, "Barlow: Hoverbike Race - Vukovar Circuit",
+    checked_flag_address=lambda ram: ram.barlow_hoverbike_victories + 0x2,
+    enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
+)
+BARLOW_HOVERBIKE_RACE_4 = LocationData(
+    243, "Barlow: Hoverbike Race - Assault Circuit",
+    checked_flag_address=lambda ram: ram.barlow_hoverbike_victories + 0x3,
+    enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
+)
+BARLOW_HOVERBIKE_RACE_5 = LocationData(
+    244, "Barlow: Hoverbike Race - Expert Circuit",
+    checked_flag_address=lambda ram: ram.barlow_hoverbike_victories + 0x4,
+    enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
+)
 
 """ Feltzin System """
 FELTZIN_DEFEAT_THUG_SHIPS = LocationData(50, "Feltzin: Defeat Thug Ships")
@@ -245,6 +265,26 @@ JOBA_ARENA_IMPOSSIBLE_CHALLENGE = LocationData(
 #     checked_flag_address=lambda ram: ram.joba_battle_victories + 0x1, # ???
 #     enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
 # )
+JOBA_HOVERBIKE_RACE_2 = LocationData(
+    251, "Joba: Hoverbike Race - Intermediate Circuit",
+    checked_flag_address=lambda ram: ram.joba_hoverbike_victories + 0x1,
+    enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
+)
+JOBA_HOVERBIKE_RACE_3 = LocationData(
+    252, "Joba: Hoverbike Race - Joba Circuit",
+    checked_flag_address=lambda ram: ram.joba_hoverbike_victories + 0x2,
+    enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
+)
+JOBA_HOVERBIKE_RACE_4 = LocationData(
+    253, "Joba: Hoverbike Race - Assault Circuit",
+    checked_flag_address=lambda ram: ram.joba_hoverbike_victories + 0x3,
+    enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
+)
+JOBA_HOVERBIKE_RACE_5 = LocationData(
+    254, "Joba: Hoverbike Race - Expert Circuit",
+    checked_flag_address=lambda ram: ram.joba_hoverbike_victories + 0x4,
+    enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
+)
 
 """ Todano """
 TODANO_SEARCH_ROCKET_SILO = LocationData(120, "Todano: Search Rocket Silo", todano_search_rocket_silo_rule)

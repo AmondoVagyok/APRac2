@@ -64,6 +64,10 @@ BARLOW = PlanetData("Barlow", 4, [
     BARLOW_GADGETRON_4,
     BARLOW_GADGETRON_5,
     BARLOW_GADGETRON_6,
+    BARLOW_HOVERBIKE_RACE_2,
+    BARLOW_HOVERBIKE_RACE_3,
+    BARLOW_HOVERBIKE_RACE_4,
+    BARLOW_HOVERBIKE_RACE_5,
 ])
 FELTZIN_SYSTEM = PlanetData("Feltzin System", 5, [
     FELTZIN_DEFEAT_THUG_SHIPS,
@@ -135,6 +139,10 @@ JOBA = PlanetData("Joba", 11, [
     JOBA_ARENA_IMPOSSIBLE_CHALLENGE,
     # JOBA_ARENA_DAMAGE_AVOIDANCE,
     # JOBA_ARENA_TIMED_CAGE_MATCH_100,
+    JOBA_HOVERBIKE_RACE_2,
+    JOBA_HOVERBIKE_RACE_3,
+    JOBA_HOVERBIKE_RACE_4,
+    JOBA_HOVERBIKE_RACE_5,
 ])
 TODANO = PlanetData("Todano", 12, [
     TODANO_SEARCH_ROCKET_SILO,
@@ -430,6 +438,49 @@ ARENA_SYSTEMS: Dict[int, ArenaSystemTextInfo] = {
             # JOBA_ARENA_TIMED_CAGE_MATCH_100.location_id,
         ],
     )
+}
+
+
+class RaceSystemTextInfo(NamedTuple):
+    challenge_description_offsets: Sequence[int]
+    challenge_locations: Sequence[int]
+
+
+# This dictionary is used by the `process_race_text` function in the game client in order to know how to properly
+# set dynamic text in the race challenge menus
+RACE_SYSTEMS: Dict[int, RaceSystemTextInfo] = {
+    BARLOW.number: RaceSystemTextInfo(
+        challenge_description_offsets=[
+            0x2F74,
+            0x2F75,
+            0x2F76,
+            0x2F77,
+            0x2F78,
+        ],
+        challenge_locations=[
+            BARLOW_HOVERBIKE_RACE_TRANSMISSION.location_id,
+            BARLOW_HOVERBIKE_RACE_2.location_id,
+            BARLOW_HOVERBIKE_RACE_3.location_id,
+            BARLOW_HOVERBIKE_RACE_4.location_id,
+            BARLOW_HOVERBIKE_RACE_5.location_id,
+        ],
+    ),
+    JOBA.number: RaceSystemTextInfo(
+        challenge_description_offsets=[
+            0x2F74,
+            0x2F75,
+            0x2F98,
+            0x2F77,
+            0x2F78,
+        ],
+        challenge_locations=[
+            JOBA_FIRST_HOVERBIKE_RACE.location_id,
+            JOBA_HOVERBIKE_RACE_2.location_id,
+            JOBA_HOVERBIKE_RACE_3.location_id,
+            JOBA_HOVERBIKE_RACE_4.location_id,
+            JOBA_HOVERBIKE_RACE_5.location_id,
+        ],
+    ),
 }
 
 
