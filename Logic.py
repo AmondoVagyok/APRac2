@@ -661,26 +661,64 @@ def todano_rocket_silo_nt_rule(state: CollectionState, player: int) -> bool:
 
 def boldan_find_fizzwidget_rule(state: CollectionState, player: int) -> bool:
     # TODO can we sideflip hyperstrike to skip the levitator ?
-    return (can_levitate(state, player)
+    if (can_levitate(state, player)
             and can_swingshot(state, player)
-            and can_gravity(state, player))
+            and can_gravity(state, player)):
+        return True
+
+    options = get_options(state, player)
+
+    if options.glitch_logic_difficulty >= GLITCH_LOGIC_MEDIUM:
+        # can do heli-pack on the right side when facing the staircase, opposite of megacorp location
+        return (can_swingshot(state, player)
+            and can_gravity(state, player)
+            and can_heli(state, player))
+    return False
 
 
 def boldan_spiderbot_alley_pb_rule(state: CollectionState, player: int) -> bool:
     # TODO can we sideflip hyperstrike to skip the levitator ? can we clip ?
-    return (can_levitate(state, player)
-            and can_spiderbot(state, player))
+    if (can_levitate(state, player)
+            and can_spiderbot(state, player)):
+        return True
+
+    options = get_options(state, player)
+
+    if options.glitch_logic_difficulty >= GLITCH_LOGIC_MEDIUM:
+        # can also so heli-pack on the plant to to the left of the wall (side here Ratchet goes to collect the bolt)
+        return can_heli(state, player)
+
+    return False
 
 
 def boldan_floating_platform_rule(state: CollectionState, player: int) -> bool:
     # TODO can we sideflip hyperstrike to skip the levitator ?
-    return (can_levitate(state, player)
-            and can_gravity(state, player))
+    if (can_levitate(state, player)
+            and can_gravity(state, player)):
+        return True
+
+    options = get_options(state, player)
+
+    if options.glitch_logic_difficulty >= GLITCH_LOGIC_MEDIUM:
+        # heli again
+        return (can_heli(state, player)
+                and can_gravcity(state, player))
+
+    return False
 
 
 def boldan_fountain_nt_rule(state: CollectionState, player: int) -> bool:
     # TODO can we sideflip hyperstrike to skip the levitator ?
-    return can_levitate(state, player)
+    if can_levitate(state, player):
+        return True
+
+    options = get_options(state, player)
+
+    if options.glitch_logic_difficulty >= GLITCH_LOGIC_MEDIUM:
+        # heli again
+        return can_heli(state, player)
+
+    return False
 
 
 def aranos_control_room_rule(state: CollectionState, player: int) -> bool:
