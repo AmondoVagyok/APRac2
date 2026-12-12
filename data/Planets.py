@@ -325,7 +325,6 @@ class ArenaSystemTextInfo(NamedTuple):
     challenge_description_offsets: Sequence[int]
     challenge_descriptions: Sequence[str]
     challenge_locations: Sequence[int]
-    challenge_1_completed_text: int
 
 
 # This dictionary is used by the `process_arena_text` function in the game client in order to know how to properly
@@ -381,7 +380,6 @@ ARENA_SYSTEMS: Dict[int, ArenaSystemTextInfo] = {
             # MAKTAR_ARENA_TIME_AVOIDANCE.location_id,
             # MAKTAR_ARENA8WRENCH_CHALLENGE.location_id,
         ],
-        challenge_1_completed_text=0x2F46,
     ),
 
     JOBA.number: ArenaSystemTextInfo(
@@ -431,7 +429,6 @@ ARENA_SYSTEMS: Dict[int, ArenaSystemTextInfo] = {
             # JOBA_ARENA_DAMAGE_AVOIDANCE.location_id,
             # JOBA_ARENA_TIMED_CAGE_MATCH_100.location_id,
         ],
-        challenge_1_completed_text=0x2F96,
     )
 }
 

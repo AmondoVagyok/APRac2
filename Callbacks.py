@@ -128,7 +128,6 @@ def replace_text(ctx: 'Rac2Context', ap_connected: bool):
 
         process_spaceship_text(manager, ctx)
         process_vendor_text(manager, ctx)
-        process_arena_text(manager, ctx)
 
         if ctx.current_planet is Rac2Planet.Oozla:
             item_name = get_rich_item_name_from_location(ctx, Locations.OOZLA_MEGACORP_SCIENTIST.location_id)
@@ -137,7 +136,9 @@ def replace_text(ctx: 'Rac2Context', ap_connected: bool):
 
         elif ctx.current_planet is Rac2Planet.Maktar_Nebula:
             item_name = get_rich_item_name_from_location(ctx, Locations.MAKTAR_ARENA_CHALLENGE.location_id)
+            manager.inject(0x2F48, f"Battle for {item_name}")
             manager.inject(0x2F46, f"You have earned {item_name}")
+            process_arena_text(manager, ctx, [0])
 
         elif ctx.current_planet is Rac2Planet.Barlow:
             item_name = get_rich_item_name_from_location(ctx, Locations.BARLOW_INVENTOR.location_id)
@@ -159,6 +160,7 @@ def replace_text(ctx: 'Rac2Context', ap_connected: bool):
             item_name = get_rich_item_name_from_location(ctx, Locations.JOBA_ARENA_CAGE_MATCH.location_id)
             manager.inject(0x2F67, f"Cage Match for {item_name}")
             manager.inject(0x2F97, f"You have earned {item_name}")
+            process_arena_text(manager, ctx, [0, 1])
 
         elif ctx.current_planet is Rac2Planet.Todano:
             item_name = get_rich_item_name_from_location(ctx, Locations.TODANO_STUART_ZURGO_TRADE.location_id)
@@ -231,21 +233,19 @@ def process_spaceship_text(manager: TextManager, ctx: 'Rac2Context'):
     manager.inject(data.challenge_descriptions[3], wrap_for_spaceship_menu(text))
 
 
-def process_arena_text(manager: TextManager, ctx: 'Rac2Context'):
+def process_arena_text(manager: TextManager, ctx: 'Rac2Context', ignored_challenges: list):
     data = Planets.ARENA_SYSTEMS.get(ctx.current_planet, None)
     if data is None:
         return
     extra_locations = ctx.slot_data.get("extra_arena_challenge_locations", False)
 
     if not extra_locations:
-        for i in range(len(data.challenge_locations)):
-            if ((i > 1)
-                or (i == 1 and ctx.current_planet == Rac2Planet.Maktar_Nebula)):
-                text = wrap_for_arena_menu(data.challenge_descriptions[i] + f"{COLOR_WHITE} - No reward for first completion")
-                manager.inject(data.challenge_description_offsets[i], text)
         return
 
     for i in range(len(data.challenge_locations)):
+        if i in ignored_challenges:
+            continue
+
         item_name = get_rich_item_name_from_location(ctx, data.challenge_locations[i])
 
         if data.challenge_locations[i] in ctx.checked_locations:
@@ -254,11 +254,6 @@ def process_arena_text(manager: TextManager, ctx: 'Rac2Context'):
         else:
             text = wrap_for_arena_menu(data.challenge_descriptions[i] + f"{COLOR_WHITE} - {item_name} on first completion")
             manager.inject(data.challenge_description_offsets[i], text)
-        # "Received {item}" message when completing first challenge. It feels a bit inconsistent to
-        # have it for challenge 1 and not the others, but it would require some work to extend or remove.
-        if i == 0:
-            text = wrap_for_arena_menu(f"You have earned {item_name}")
-            manager.inject(data.challenge_1_completed_text, text)
 
 
 def handle_vendor(ctx: "Rac2Context"):
