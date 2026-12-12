@@ -1,15 +1,26 @@
 from typing import TYPE_CHECKING
 
 from BaseClasses import ItemClassification, Item
+
 from .data import Items, Locations
 from .data.Items import CoordData, EquipmentData, ProgressiveUpgradeData, ItemData
-from .Rac2Options import StartingWeapons
+from .Logic import GLITCH_LOGIC_HARD
+from .Rac2Options import Rac2Options, StartableCoords, StartingWeapons, VictoryConditions
 
 if TYPE_CHECKING:
     from . import Rac2World
 
 
-def get_classification(item: ItemData) -> ItemClassification:
+def get_classification(item: ItemData, options: Rac2Options = None) -> ItemClassification:
+    if options is not None:
+        if options.glitch_logic_difficulty >= GLITCH_LOGIC_MEDIUM and item == Items.CHARGE_BOOTS:
+            return ItemClassification.progression
+        if VictoryConditions.get_all_platinum_bolts in options.victory_conditions and item == Items.PLATINUM_BOLT:
+            return ItemClassification.progression
+        if VictoryConditions.get_all_weapons in options.victory_conditions and item in Items.LV1_WEAPONS:
+            return ItemClassification.progression
+        if VictoryConditions.get_all_gadgets in options.victory_conditions and item in Items.EQUIPMENT:
+            return ItemClassification.progression
     if item in Items.COORDS:
         return ItemClassification.progression
     if item in [
@@ -56,7 +67,13 @@ def create_planets(world: "Rac2World") -> list["Item"]:
     # If the player manually added any eligible coords to their starting inventory, those will get used first.
     # If there are still less than 3, pick the rest of the starting coords randomly from the eligible coords.
     starting_coords: list[CoordData] = [coord for coord in coords_to_add if coord.item_id in precollected_ids]
-    startable_coords: list[CoordData] = [coord for coord in Items.STARTABLE_COORDS if coord not in starting_coords]
+
+    startable_coords_option: list[str] = world.options.startable_coords.value
+    if len(starting_coords) + len(startable_coords_option) < 3:
+        startable_coords_option = StartableCoords.default
+    eligible_coords: list[CoordData] = [c for c in Items.COORDS if c.name in startable_coords_option]
+    startable_coords: list[CoordData] = [coord for coord in eligible_coords if coord not in starting_coords]
+
     world.multiworld.random.shuffle(startable_coords)
     for coord in startable_coords[:max(3 - len(starting_coords), 0)]:
         starting_coords.append(coord)
@@ -133,7 +150,11 @@ def create_equipment(world: "Rac2World") -> list["Item"]:
 def create_collectables(world: "Rac2World") -> list["Item"]:
     collectable_items: list["Item"] = []
 
-    for _ in range(20):
+    platinum_bolt_count = 20
+
+    if VictoryConditions.get_all_platinum_bolts in world.options.victory_conditions:
+        platinum_bolt_count = 40
+    for _ in range(platinum_bolt_count):
         collectable_items.append(world.create_item(Items.PLATINUM_BOLT.name))
 
     precollected_nanotech_boosts: int = len([

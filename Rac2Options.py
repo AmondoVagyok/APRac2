@@ -6,6 +6,8 @@ from Options import (
     DefaultOnToggle,
     Toggle,
     Range,
+    OptionSet,
+    ItemSet,
 )
 from dataclasses import dataclass
 
@@ -103,18 +105,70 @@ class ExtendWeaponProgression(Toggle):
     display_name = "Extended Weapon Progression"
 
 
-class FirstPersonModeGlitchInLogic(Choice):
-    """Determines if logic should take first person mode glitches into account when evaluating which locations are
-    reachable. Various difficulty levels can be picked:
-    - Easy: simple climbs (e.g. getting the Platinum Bolt near Oozla scientist)
-    - Medium: harder climbs and basic lateral movement (e.g. Getting to the Notak Worker Bots without the Heli-pack nor the Thermanator)
-    - Hard: full navigation following walls (e.g. Getting to the Mutated Protopet only with the Infiltrator)"""
-    display_name = "First Person Mode Glitch In Logic"
-    option_disabled = 0
-    option_easy = 1
-    option_medium = 2
-    option_hard = 3
+class GlitchLogicDifficulty(Choice):
+    """Determines the kind of logic that should taken into account when evaluating which locations are reachable.
+    Various difficulty levels can be picked:
+    - Beginner: Intended way of doing things, or things you can deduce from a casual playthrough
+    - Medium: Obscure knowledge, out-of-the-box thinking, unintuitive usage of game mechanics but no glitch involved (e.g. tight heli-pack glide, tight hyperstrike wrench jumps, simple macaroni & sideflip movement tech etc...)
+    - Hard: Simple to intermediate glitches allowed (e.g. most decoy glove clip-outs, most charge boots tech, most decoy proxies, pack switch, etc...)
+    - Expert: All known glitches allowed (e.g. hardest clip-outs, complex movement chains where keeping momentum is required, etc...)"""
+    display_name = "Glitch Logic Difficulty"
+    option_beginner = 0
+    option_medium = 1
+    option_hard = 2
+    option_expert = 3
     default = 0
+
+
+class VictoryConditions(OptionSet):
+    """Determines the objectives of the run.
+    The list of objectives is as follows:
+    - Defeat the Mutated Protopet
+    - Get all Platinum Bolts
+    - Get all Weapons
+    - Get all Gadgets
+    Note: if the list is empty, the objective will default to "Defeat the Mutated Protopet"."""
+    display_name = "Victory Conditions"
+    defeat_protopet = "Defeat the Mutated Protopet"
+    get_all_platinum_bolts = "Get all Platinum Bolts"
+    get_all_weapons = "Get all Weapons"
+    get_all_gadgets = "Get all Gadgets"
+    valid_keys = {
+        defeat_protopet,
+        get_all_platinum_bolts,
+        get_all_weapons,
+        get_all_gadgets,
+    }
+    default = { defeat_protopet }
+
+
+class StartableCoords(ItemSet):
+    """List of coordinates you can start with.
+    You will get 3 out of those.
+    Note: if the combination of this list and your starting inventory leads to fewer than 3 coordinates, the list will default to Oozla, Maktar Nebula, Endako, Feltzin System, Notak and Todano."""
+    display_name = "Starting Coordinates Pool"
+    valid_keys = {
+        "Oozla Coordinates",
+        "Maktar Nebula Coordinates",
+        "Endako Coordinates",
+        "Barlow Coordinates",
+        "Feltzin System Coordinates",
+        "Notak Coordinates",
+        "Siberius Coordinates",
+        "Tabora Coordinates",
+        "Dobbo Coordinates",
+        "Hrugis Cloud Coordinates",
+        "Joba Coordinates",
+        "Todano Coordinates",
+        "Boldan Coordinates",
+        "Aranos Prison Coordinates",
+        "Gorn Coordinates",
+        "Snivelak Coordinates",
+        "Smolg Coordinates",
+        "Damosel Coordinates",
+        "Grelbin Coordinates",
+    }
+    default = { "Oozla Coordinates", "Maktar Nebula Coordinates", "Endako Coordinates", "Feltzin System Coordinates", "Notak Coordinates", "Todano Coordinates" }
 
 
 @dataclass
@@ -134,4 +188,6 @@ class Rac2Options(PerGameCommonOptions):
     weapon_xp_multiplier: WeaponExperienceMultiplier
     extra_spaceship_challenge_locations: ExtraSpaceshipChallengeLocations
     extend_weapon_progression: ExtendWeaponProgression
-    first_person_mode_glitch_in_logic: FirstPersonModeGlitchInLogic
+    glitch_logic_difficulty: GlitchLogicDifficulty
+    victory_conditions: VictoryConditions
+    startable_coords: StartableCoords
