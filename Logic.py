@@ -702,7 +702,7 @@ def boldan_floating_platform_rule(state: CollectionState, player: int) -> bool:
     if options.glitch_logic_difficulty >= GLITCH_LOGIC_MEDIUM:
         # heli again
         return (can_heli(state, player)
-                and can_gravcity(state, player))
+                and can_gravity(state, player))
 
     return False
 
