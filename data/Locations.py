@@ -29,7 +29,7 @@ MAKTAR_DEACTIVATE_JAMMING_ARRAY = LocationData(22, "Maktar: Deactivate Jamming A
 MAKTAR_JAMMING_ARRAY_PB = LocationData(23, "Maktar: Jamming Array - Platinum Bolt", maktar_jamming_array_pb_rule)
 MAKTAR_CRANE_PB = LocationData(24, "Maktar: Crane - Platinum Bolt")
 MAKTAR_ARENA_HAZARD_CHALLENGE = LocationData(
-    201, "Maktar: Arena Challenge - Hazard Challenge Watch Your Step!",
+    201, "Maktar: Arena Challenge - Hazard Challenge - Watch Your Step!",
     checked_flag_address=lambda ram: ram.maktar_battle_victories + 0x3,
     enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
 )
@@ -39,7 +39,7 @@ MAKTAR_ARENA_CHAINBLADE_CHALLENGE = LocationData(
     enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
 )
 MAKTAR_ARENA_TIME_CHALLENGE_30 = LocationData(
-    203, "Maktar: Arena Challenge - Time Challenge Kill 30 enemies in 30 seconds",
+    203, "Maktar: Arena Challenge - Time Challenge - Kill 30 enemies in 30 seconds",
     checked_flag_address=lambda ram: ram.maktar_battle_victories + 0x2,
     enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
 )
@@ -49,7 +49,7 @@ MAKTAR_ARENA_BRAWLER = LocationData(
     enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
 )
 MAKTAR_ARENA_TIME_CHALLENGE_60 = LocationData(
-    205, "Maktar: Arena Challenge - Time Challenge Kill 60 enemies in 60 seconds",
+    205, "Maktar: Arena Challenge - Time Challenge - Kill 60 enemies in 60 seconds",
     checked_flag_address=lambda ram: ram.maktar_battle_victories + 0x5,
     enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
 )
@@ -59,17 +59,17 @@ MAKTAR_ARENA_MEGA_CHALLENGE = LocationData(
     enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
 )
 MAKTAR_ARENA_LANCER_CHALLENGE = LocationData(
-    207, "Maktar: Arena Challenge - Limited Weapon Challenge Use Only 200 Lancer Shots",
+    207, "Maktar: Arena Challenge - Limited Weapon Challenge - Use Only 200 Lancer Shots",
     checked_flag_address=lambda ram: ram.maktar_battle_victories + 0x7,
     enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
 )
 MAKTAR_ARENA_NUKE_CHALLENGE = LocationData(
-    208, "Maktar: Arena Challenge - Limited Weapon Challenge Kill all enemies with 8 Mini-Nuke shots",
+    208, "Maktar: Arena Challenge - Limited Weapon Challenge - Kill all enemies with 8 Mini-Nuke shots",
     checked_flag_address=lambda ram: ram.maktar_battle_victories + 0x60, # outside of range ? 0x139649 ?
     enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
 )
 MAKTAR_ARENA_TAG_TEAM_BATTLE = LocationData(
-    209, "Maktar: Arena Challenge - Tag Team Battle Chainblade and B2 Brawler",
+    209, "Maktar: Arena Challenge - Tag Team Battle - Chainblade and B2 Brawler",
     checked_flag_address=lambda ram: ram.maktar_battle_victories + 0x8,
     enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
 )
@@ -84,12 +84,12 @@ MAKTAR_ARENA_ULTIMATE_CHALLENGE = LocationData(
     enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
 )
 # MAKTAR_ARENA_TIME_AVOIDANCE = LocationData(
-#     212, "Maktar: Arena Challenge - Timed Avoidance Challenge Dodge Chainblade for two minutes",
+#     212, "Maktar: Arena Challenge - Timed Avoidance Challenge - Dodge Chainblade for two minutes",
 #     checked_flag_address=lambda ram: ram.maktar_battle_victories + 0x1, # ???
 #     enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
 # )
-# MAKTAR_ARENA8WRENCH_CHALLENGE = LocationData(
-#     213, "Maktar: Arena Challenge - Wrench Expert Challenge Don't Get Hit",
+# MAKTAR_ARENA_WRENCH_CHALLENGE = LocationData(
+#     213, "Maktar: Arena Challenge - Wrench Expert Challenge - Don't Get Hit",
 #     checked_flag_address=lambda ram: ram.maktar_battle_victories + 0x1, # ???
 #     enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
 # )
@@ -189,6 +189,62 @@ JOBA_HIDDEN_CLIFF_PB = LocationData(114, "Joba: Hidden Cliff - Platinum Bolt", j
 JOBA_LEVITATOR_TOWER_PB = LocationData(115, "Joba: Levitator Tower - Platinum Bolt", joba_levitator_tower_pb_rule)
 JOBA_HOVERBIKE_RACE_SHORTCUT_NT = LocationData(116, "Joba: Hoverbike Race Shortcut - Nanotech Boost", joba_hoverbike_race_rule)
 JOBA_TIMED_DYNAMO_NT = LocationData(117, "Joba: Timed Dynamo Course - Nanotech Boost", joba_timed_dynamo_nt_rule)
+JOBA_ARENA_ARACHNOID_BATTLE = LocationData(
+    221, "Joba: Arena Challenge - Arachnoid Battle",
+    checked_flag_address=lambda ram: ram.joba_battle_victories + 0x2,
+    enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
+)
+
+JOBA_ARENA_DAMAGE_AVOIDANCE_CHALLENGE = LocationData(
+    222, "Joba: Arena Challenge - Damage Avoidance Challenge - Don't Take A Hit!",
+    checked_flag_address=lambda ram: ram.joba_battle_victories + 0x3,
+    enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
+)
+JOBA_ARENA_HAZARD_CAGE_MATCH = LocationData(
+    223, "Joba: Arena Challenge - Hazard Cage Match - Look Out Below!",
+    checked_flag_address=lambda ram: ram.joba_battle_victories + 0x4,
+    enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
+)
+JOBA_ARENA_TIME_CHALLENGE_90 = LocationData(
+    224, "Joba: Arena Challenge - Time Challenge - Kill 90 Enemies in 90 Seconds",
+    checked_flag_address=lambda ram: ram.joba_battle_victories + 0x5,
+    enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
+)
+JOBA_ARENA_MEGAPEDE_BATTLE = LocationData(
+    225, "Joba: Arena Challenge - Megapede Battle",
+    checked_flag_address=lambda ram: ram.joba_battle_victories + 0x6,
+    enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
+)
+JOBA_ARENA_WRENCH_CHALLENGE = LocationData(
+    226, "Joba: Arena Challenge - Limited Weapon Challenge - Use Only The Wrench",
+    checked_flag_address=lambda ram: ram.joba_battle_victories + 0x7,
+    enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
+)
+JOBA_ARENA_TIMED_LANCER_60 = LocationData(
+    227, "Joba: Arena Challenge - Timed Limited Weapon Challenge - Lancer all enemies in 60 seconds",
+    checked_flag_address=lambda ram: ram.joba_battle_victories + 0xA,
+    enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
+)
+JOBA_ARENA_TIMED_MEGAPEDE = LocationData(
+    228, "Joba: Arena Challenge - Timed Challenge - Kill Megapede in 3 Minutes",
+    checked_flag_address=lambda ram: ram.joba_battle_victories + 0x8,
+    enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
+)
+JOBA_ARENA_IMPOSSIBLE_CHALLENGE = LocationData(
+    229, "Joba: Arena Challenge - The Impossible Challenge",
+    checked_flag_address=lambda ram: ram.joba_battle_victories + 0x9,
+    enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
+)
+# JOBA_ARENA_DAMAGE_AVOIDANCE = LocationData(
+#     230, "Joba: Arena Challenge - Damage Avoidance Challenge - Don't get hit by Megapede!",
+#     checked_flag_address=lambda ram: ram.joba_battle_victories + 0x1, # ???
+#     enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
+# )
+# JOBA_ARENA_TIMED_CAGE_MATCH_100 = LocationData(
+#     231, "Joba: Arena Challenge - Timed Cage Match Challenge - Kill 100 Enemies in 100 Seconds",
+#     checked_flag_address=lambda ram: ram.joba_battle_victories + 0x1, # ???
+#     enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
+# )
 
 """ Todano """
 TODANO_SEARCH_ROCKET_SILO = LocationData(120, "Todano: Search Rocket Silo", todano_search_rocket_silo_rule)

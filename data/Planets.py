@@ -1,6 +1,6 @@
 from typing import Set
 
-from ..TextManager import COLOR_ORANGE
+from ..TextManager import COLOR_ORANGE, COLOR_WHITE
 from .Locations import *
 
 
@@ -124,6 +124,17 @@ JOBA = PlanetData("Joba", 11, [
     JOBA_TIMED_DYNAMO_NT,
     JOBA_VENDOR_WEAPON_1,
     JOBA_VENDOR_WEAPON_2,
+    JOBA_ARENA_ARACHNOID_BATTLE,
+    JOBA_ARENA_DAMAGE_AVOIDANCE_CHALLENGE,
+    JOBA_ARENA_HAZARD_CAGE_MATCH,
+    JOBA_ARENA_TIME_CHALLENGE_90,
+    JOBA_ARENA_MEGAPEDE_BATTLE,
+    JOBA_ARENA_WRENCH_CHALLENGE,
+    JOBA_ARENA_TIMED_LANCER_60,
+    JOBA_ARENA_TIMED_MEGAPEDE,
+    JOBA_ARENA_IMPOSSIBLE_CHALLENGE,
+    # JOBA_ARENA_DAMAGE_AVOIDANCE,
+    # JOBA_ARENA_TIMED_CAGE_MATCH_100,
 ])
 TODANO = PlanetData("Todano", 12, [
     TODANO_SEARCH_ROCKET_SILO,
@@ -371,6 +382,56 @@ ARENA_SYSTEMS: Dict[int, ArenaSystemTextInfo] = {
             # MAKTAR_ARENA8WRENCH_CHALLENGE.location_id,
         ],
         challenge_1_completed_text=0x2F46,
+    ),
+
+    JOBA.number: ArenaSystemTextInfo(
+        challenge_description_offsets=[
+            0x2F66,
+            0x2F67,
+            0x2F68,
+            0x2F69,
+            0x2F6A,
+            0x2F6B,
+            0x2F6C,
+            0x2F6D,
+            0x3243,
+            0x2F70,
+            0x2F71,
+            # Those are NG+ challenges, not tested
+            0x3244,
+            0x3245
+        ],
+        challenge_descriptions=[
+            "Battle for the Gravity Boots",
+            "Battle for the Infiltrator",
+            "Arachnoid Battle",
+            "Damage Avoidance Challenge",
+            "Hazard Cage Match",
+            "Kill 90 Enemies in 90 Seconds",
+            "Megapede Battle",
+            f"Use Only {COLOR_ORANGE}Wrench",
+            f"{COLOR_ORANGE}Lancer{COLOR_WHITE} all enemies in 60 seconds",
+            "Kill Megapede in 3 Minutes",
+            "The Impossible Challenge",
+            "Don't get hit by Megapede!",
+            "Kill 100 Enemies in 100 Seconds",
+        ],
+        challenge_locations=[
+            JOBA_ARENA_BATTLE.location_id,
+            JOBA_ARENA_CAGE_MATCH.location_id,
+            JOBA_ARENA_ARACHNOID_BATTLE.location_id,
+            JOBA_ARENA_DAMAGE_AVOIDANCE_CHALLENGE.location_id,
+            JOBA_ARENA_HAZARD_CAGE_MATCH.location_id,
+            JOBA_ARENA_TIME_CHALLENGE_90.location_id,
+            JOBA_ARENA_MEGAPEDE_BATTLE.location_id,
+            JOBA_ARENA_WRENCH_CHALLENGE.location_id,
+            JOBA_ARENA_TIMED_LANCER_60.location_id,
+            JOBA_ARENA_TIMED_MEGAPEDE.location_id,
+            JOBA_ARENA_IMPOSSIBLE_CHALLENGE.location_id,
+            # JOBA_ARENA_DAMAGE_AVOIDANCE.location_id,
+            # JOBA_ARENA_TIMED_CAGE_MATCH_100.location_id,
+        ],
+        challenge_1_completed_text=0x2F96,
     )
 }
 
