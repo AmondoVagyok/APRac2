@@ -1,5 +1,6 @@
 from typing import Set
 
+from ..TextManager import COLOR_ORANGE
 from .Locations import *
 
 
@@ -26,6 +27,19 @@ MAKTAR_NEBULA = PlanetData("Maktar Nebula", 2, [
     MAKTAR_DEACTIVATE_JAMMING_ARRAY,
     MAKTAR_JAMMING_ARRAY_PB,
     MAKTAR_CRANE_PB,
+    MAKTAR_ARENA_HAZARD_CHALLENGE,
+    MAKTAR_ARENA_CHAINBLADE_CHALLENGE,
+    MAKTAR_ARENA_TIME_CHALLENGE_30,
+    MAKTAR_ARENA_BRAWLER,
+    MAKTAR_ARENA_TIME_CHALLENGE_60,
+    MAKTAR_ARENA_MEGA_CHALLENGE,
+    MAKTAR_ARENA_LANCER_CHALLENGE,
+    MAKTAR_ARENA_NUKE_CHALLENGE,
+    MAKTAR_ARENA_TAG_TEAM_BATTLE,
+    MAKTAR_ARENA_ENDURANCE_CHALLENGE,
+    MAKTAR_ARENA_ULTIMATE_CHALLENGE,
+    # MAKTAR_ARENA_TIME_AVOIDANCE,
+    # MAKTAR_ARENA8WRENCH_CHALLENGE,
 ])
 ENDAKO = PlanetData("Endako", 3, [
     ENDAKO_CLANK_APARTMENT_SS,
@@ -292,6 +306,71 @@ SPACESHIP_SYSTEMS: Dict[int, SpaceshipSystemTextInfo] = {
         ],
         perfect_race_location=GORN_RACE_PB.location_id,
         challenge_1_completed_text=0x11FF,
+    )
+}
+
+
+class ArenaSystemTextInfo(NamedTuple):
+    challenge_description_offsets: Sequence[int]
+    challenge_descriptions: Sequence[str]
+    challenge_locations: Sequence[int]
+    challenge_1_completed_text: int
+
+
+# This dictionary is used by the `process_arena_text` function in the game client in order to know how to properly
+# set dynamic text in the arena challenge menus
+ARENA_SYSTEMS: Dict[int, ArenaSystemTextInfo] = {
+    MAKTAR_NEBULA.number: ArenaSystemTextInfo(# Battle for the Electrolyzer: 0x1B7E650
+        challenge_description_offsets=[
+            0x2F48,
+            0x2F4E,
+            0x2F49,
+            0x2F4D,
+            0x2F4A,
+            0x2F4F,
+            0x2F4C,
+            0x2F6E,
+            0x3240,
+            0x2F4B,
+            0x2F50,
+            0x2F51,
+            # Those are NG+ challenges, not tested
+            0x3241,
+            0x3242
+        ],
+        challenge_descriptions=[
+            "Battle for the Electrolyzer",
+            "Hazard Challenge",
+            "Chainblade Challenge",
+            "Kill 30 enemies in 30 seconds",
+            "Battle the B2 Brawler",
+            "Kill 60 enemies in 60 seconds",
+            "Mega Challenge!",
+            f"Use Only {COLOR_ORANGE}Lancer",
+            f"Use Only {COLOR_ORANGE}Gravity Bomb",
+            "Chainblade and B2 Brawler",
+            "Endurance Challenge!",
+            "Ultimate Challenge!",
+            "Timed Avoidance Challenge Dodge Chainblade for two minutes",
+            "Wrench Expert Challenge Don't Get Hit",
+        ],
+        challenge_locations=[
+            MAKTAR_ARENA_CHALLENGE.location_id,
+            MAKTAR_ARENA_HAZARD_CHALLENGE.location_id,
+            MAKTAR_ARENA_CHAINBLADE_CHALLENGE.location_id,
+            MAKTAR_ARENA_TIME_CHALLENGE_30.location_id,
+            MAKTAR_ARENA_BRAWLER.location_id,
+            MAKTAR_ARENA_TIME_CHALLENGE_60.location_id,
+            MAKTAR_ARENA_MEGA_CHALLENGE.location_id,
+            MAKTAR_ARENA_LANCER_CHALLENGE.location_id,
+            MAKTAR_ARENA_NUKE_CHALLENGE.location_id,
+            MAKTAR_ARENA_TAG_TEAM_BATTLE.location_id,
+            MAKTAR_ARENA_ENDURANCE_CHALLENGE.location_id,
+            MAKTAR_ARENA_ULTIMATE_CHALLENGE.location_id,
+            # MAKTAR_ARENA_TIME_AVOIDANCE.location_id,
+            # MAKTAR_ARENA8WRENCH_CHALLENGE.location_id,
+        ],
+        challenge_1_completed_text=0x2F46,
     )
 }
 

@@ -28,6 +28,71 @@ MAKTAR_PHOTO_BOOTH = LocationData(21, "Maktar: Photo Booth", maktar_photo_booth_
 MAKTAR_DEACTIVATE_JAMMING_ARRAY = LocationData(22, "Maktar: Deactivate Jamming Array", maktar_deactivate_jamming_array_rule)
 MAKTAR_JAMMING_ARRAY_PB = LocationData(23, "Maktar: Jamming Array - Platinum Bolt", maktar_jamming_array_pb_rule)
 MAKTAR_CRANE_PB = LocationData(24, "Maktar: Crane - Platinum Bolt")
+MAKTAR_ARENA_HAZARD_CHALLENGE = LocationData(
+    201, "Maktar: Arena Challenge - Hazard Challenge Watch Your Step!",
+    checked_flag_address=lambda ram: ram.maktar_battle_victories + 0x3,
+    enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
+)
+MAKTAR_ARENA_CHAINBLADE_CHALLENGE = LocationData(
+    202, "Maktar: Arena Challenge - Chainblade Challenge",
+    checked_flag_address=lambda ram: ram.maktar_battle_victories + 0x1,
+    enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
+)
+MAKTAR_ARENA_TIME_CHALLENGE_30 = LocationData(
+    203, "Maktar: Arena Challenge - Time Challenge Kill 30 enemies in 30 seconds",
+    checked_flag_address=lambda ram: ram.maktar_battle_victories + 0x2,
+    enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
+)
+MAKTAR_ARENA_BRAWLER = LocationData(
+    204, "Maktar: Arena Challenge - Battle the B2 Brawler",
+    checked_flag_address=lambda ram: ram.maktar_battle_victories + 0x4,
+    enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
+)
+MAKTAR_ARENA_TIME_CHALLENGE_60 = LocationData(
+    205, "Maktar: Arena Challenge - Time Challenge Kill 60 enemies in 60 seconds",
+    checked_flag_address=lambda ram: ram.maktar_battle_victories + 0x5,
+    enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
+)
+MAKTAR_ARENA_MEGA_CHALLENGE = LocationData(
+    206, "Maktar: Arena Challenge - Mega Challenge!",
+    checked_flag_address=lambda ram: ram.maktar_battle_victories + 0x6,
+    enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
+)
+MAKTAR_ARENA_LANCER_CHALLENGE = LocationData(
+    207, "Maktar: Arena Challenge - Limited Weapon Challenge Use Only 200 Lancer Shots",
+    checked_flag_address=lambda ram: ram.maktar_battle_victories + 0x7,
+    enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
+)
+MAKTAR_ARENA_NUKE_CHALLENGE = LocationData(
+    208, "Maktar: Arena Challenge - Limited Weapon Challenge Kill all enemies with 8 Mini-Nuke shots",
+    checked_flag_address=lambda ram: ram.maktar_battle_victories + 0x60, # outside of range ? 0x139649 ?
+    enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
+)
+MAKTAR_ARENA_TAG_TEAM_BATTLE = LocationData(
+    209, "Maktar: Arena Challenge - Tag Team Battle Chainblade and B2 Brawler",
+    checked_flag_address=lambda ram: ram.maktar_battle_victories + 0x8,
+    enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
+)
+MAKTAR_ARENA_ENDURANCE_CHALLENGE = LocationData(
+    210, "Maktar: Arena Challenge - Endurance Challenge!",
+    checked_flag_address=lambda ram: ram.maktar_battle_victories + 0x9,
+    enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
+)
+MAKTAR_ARENA_ULTIMATE_CHALLENGE = LocationData(
+    211, "Maktar: Arena Challenge - Ultimate Challenge!",
+    checked_flag_address=lambda ram: ram.maktar_battle_victories + 0xA,
+    enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
+)
+# MAKTAR_ARENA_TIME_AVOIDANCE = LocationData(
+#     212, "Maktar: Arena Challenge - Timed Avoidance Challenge Dodge Chainblade for two minutes",
+#     checked_flag_address=lambda ram: ram.maktar_battle_victories + 0x1, # ???
+#     enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
+# )
+# MAKTAR_ARENA8WRENCH_CHALLENGE = LocationData(
+#     213, "Maktar: Arena Challenge - Wrench Expert Challenge Don't Get Hit",
+#     checked_flag_address=lambda ram: ram.maktar_battle_victories + 0x1, # ???
+#     enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
+# )
 
 """ Endako """
 ENDAKO_CLANK_APARTMENT_SS = LocationData(30, "Endako: Clank's Apartment - Swingshot")

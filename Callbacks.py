@@ -128,6 +128,7 @@ def replace_text(ctx: 'Rac2Context', ap_connected: bool):
 
         process_spaceship_text(manager, ctx)
         process_vendor_text(manager, ctx)
+        process_arena_text(manager, ctx)
 
         if ctx.current_planet is Rac2Planet.Oozla:
             item_name = get_rich_item_name_from_location(ctx, Locations.OOZLA_MEGACORP_SCIENTIST.location_id)
@@ -228,6 +229,37 @@ def process_spaceship_text(manager: TextManager, ctx: 'Rac2Context'):
     else:
         text = f"{COLOR_GREEN}Perfect race reward already obtained"
     manager.inject(data.challenge_descriptions[3], wrap_for_spaceship_menu(text))
+
+
+def process_arena_text(manager: TextManager, ctx: 'Rac2Context'):
+    data = Planets.ARENA_SYSTEMS.get(ctx.current_planet, None)
+    if data is None:
+        return
+    extra_locations = ctx.slot_data.get("extra_arena_challenge_locations", False)
+
+    if not extra_locations:
+        for i in range(len(data.challenge_locations)):
+            if ((i > 1)
+                or (i == 1 and ctx.current_planet == Rac2Planet.Maktar_Nebula)):
+                text = wrap_for_arena_menu(data.challenge_descriptions[i] + f"{COLOR_WHITE} - No reward for first completion")
+                manager.inject(data.challenge_description_offsets[i], text)
+                continue
+        return
+
+    for i in range(len(data.challenge_locations)):
+        item_name = get_rich_item_name_from_location(ctx, data.challenge_locations[i])
+
+        if data.challenge_locations[i] in ctx.checked_locations:
+            text = wrap_for_arena_menu(data.challenge_descriptions[i] + f"{COLOR_WHITE} - {COLOR_GREEN}First completion reward already obtained")
+            manager.inject(data.challenge_description_offsets[i], text)
+        else:
+            text = wrap_for_arena_menu(data.challenge_descriptions[i] + f"{COLOR_WHITE} - {item_name} on first completion")
+            manager.inject(data.challenge_description_offsets[i], text)
+        # "Received {item}" message when completing first challenge. It feels a bit inconsistent to
+        # have it for challenge 1 and not the others, but it would require some work to extend or remove.
+        if i == 0:
+            text = wrap_for_arena_menu(f"You have earned {item_name}")
+            manager.inject(data.challenge_1_completed_text, text)
 
 
 def handle_vendor(ctx: "Rac2Context"):
