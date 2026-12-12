@@ -932,13 +932,31 @@ def damosel_pyramid_pb_rule(state: CollectionState, player: int) -> bool:
 
 def grelbin_find_angela_rule(state: CollectionState, player: int) -> bool:
     # TODO sideflip hyperstrike ?
-    return can_hypnotize(state, player)
+    if can_hypnotize(state, player):
+        return True
+
+    options = get_options(state, player)
+
+    if options.glitch_logic_difficulty >= GLITCH_LOGIC_MEDIUM:
+        # heli jumps between Angela's home and right tunnel
+        return can_heli(state, player)
+
+    return False
 
 
 def grelbin_mystic_more_moonstones_rule(state: CollectionState, player: int) -> bool:
     # TODO clip through infiltrator gate ?
-    return (can_glide(state, player)
-            and can_infiltrate(state, player))
+    if (can_glide(state, player)
+            and can_infiltrate(state, player)):
+        return True
+
+    options = get_options(state, player)
+
+    if options.glitch_logic_difficulty >= GLITCH_LOGIC_MEDIUM:
+        # heli jumps under the bridge nearest to the left tunnel
+        return can_heli(state, player)
+
+    return False
 
 
 def grelbin_ice_plains_pb_rule(state: CollectionState, player: int) -> bool:
@@ -946,7 +964,16 @@ def grelbin_ice_plains_pb_rule(state: CollectionState, player: int) -> bool:
 
 
 def grelbin_underwater_tunnel_pb_rule(state: CollectionState, player: int) -> bool:
-    return can_hypnotize(state, player)
+    if can_hypnotize(state, player):
+        return True
+
+    options = get_options(state, player)
+
+    if options.glitch_logic_difficulty >= GLITCH_LOGIC_MEDIUM:
+        # same skip as Angela
+        return can_heli(state, player)
+
+    return False
 
 
 def grelbin_yeti_cave_pb_rule(state: CollectionState, player: int) -> bool:
