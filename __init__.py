@@ -132,6 +132,8 @@ class Rac2World(World):
                     self.options.nanotech_xp_multiplier.value = slot_data["nanotech_xp_multiplier"]
                     self.options.weapon_xp_multiplier.value = slot_data["weapon_xp_multiplier"]
                     self.options.extra_spaceship_challenge_locations.value = slot_data["extra_spaceship_challenge_locations"]
+                    self.options.extra_arena_challenge_locations.value = slot_data["extra_arena_challenge_locations"]
+                    self.options.extra_hoverbike_race_locations.value = slot_data["extra_hoverbike_race_locations"]
                     self.options.extend_weapon_progression.value = slot_data["extend_weapon_progression"]
                     self.options.glitch_logic_difficulty.value = slot_data["glitch_logic_difficulty"]
                     self.options.victory_conditions.value = slot_data["victory_conditions"]
