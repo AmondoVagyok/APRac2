@@ -122,7 +122,7 @@ Ratchet & Clank 2:
   #    - Defeat the Mutated Protopet
   #    - Get all Platinum Bolts
   #    - Get all Weapons
-  #    - Get all Gadgets
+  #    - Get all Gadgets (includes all items in the Gadgets page as well as Mapper, Armor Magnetizer, Levitator, Glider, ELectrolyzer, Qwark Statuette, Box Breaker and Infiltrator)
   # Note: if the list is empty, the objective will default to "Defeat the Mutated Protopet".
   victory_conditions:
     [
