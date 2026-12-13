@@ -668,11 +668,17 @@ def boldan_find_fizzwidget_rule(state: CollectionState, player: int) -> bool:
 
     options = get_options(state, player)
 
+    if options.glitch_logic_difficulty >= GLITCH_LOGIC_HARD:
+        # can do slope interception on the right side when facing the staircase, opposite of megacorp location
+        if (can_swingshot(state, player)
+                and can_gravity(state, player)):
+            return True
+
     if options.glitch_logic_difficulty >= GLITCH_LOGIC_MEDIUM:
         # can do heli-pack on the right side when facing the staircase, opposite of megacorp location
         return (can_swingshot(state, player)
-            and can_gravity(state, player)
-            and can_heli(state, player))
+                and can_gravity(state, player)
+                and can_heli(state, player))
     return False
 
 
@@ -685,7 +691,7 @@ def boldan_spiderbot_alley_pb_rule(state: CollectionState, player: int) -> bool:
     options = get_options(state, player)
 
     if options.glitch_logic_difficulty >= GLITCH_LOGIC_MEDIUM:
-        # can also so heli-pack on the plant to to the left of the wall (side here Ratchet goes to collect the bolt)
+        # can also so heli-pack on the plant to the left of the wall (side here Ratchet goes to collect the bolt)
         return can_heli(state, player)
 
     return False
@@ -698,6 +704,11 @@ def boldan_floating_platform_rule(state: CollectionState, player: int) -> bool:
         return True
 
     options = get_options(state, player)
+
+    if options.glitch_logic_difficulty >= GLITCH_LOGIC_HARD:
+        # can do slope interception on the right side when facing the staircase, opposite of megacorp location
+        if can_gravity(state, player):
+            return True
 
     if options.glitch_logic_difficulty >= GLITCH_LOGIC_MEDIUM:
         # heli again
@@ -713,6 +724,10 @@ def boldan_fountain_nt_rule(state: CollectionState, player: int) -> bool:
         return True
 
     options = get_options(state, player)
+
+    if options.glitch_logic_difficulty >= GLITCH_LOGIC_HARD:
+        # can do slope interception on the right side when facing the staircase, opposite of megacorp location
+        return True
 
     if options.glitch_logic_difficulty >= GLITCH_LOGIC_MEDIUM:
         # heli again
