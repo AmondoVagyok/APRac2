@@ -173,7 +173,7 @@ class Rac2World(World):
         remain = len(unfilled) - len(items_to_add)
         assert remain >= 0, "There are more items than locations. This is not supported."
         print(f"[RAC2 Debug] Not enough items to fill all locations. Adding {remain} filler items to the item pool")
-        if VictoryConditions.defeat_protopet not in self.options.victory_conditions: # TODO rework this to better handle the mutated protopet check
+        if self.options.victory_conditions and VictoryConditions.defeat_protopet not in self.options.victory_conditions: # TODO rework this to better handle the mutated protopet check
             remain += 1
         for _ in range(remain):
             items_to_add.append(self.create_item(Items.BOLT_PACK.name, ItemClassification.filler))
