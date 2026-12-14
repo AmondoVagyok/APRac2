@@ -107,26 +107,30 @@ ENDAKO_CRANE_NT = LocationData(36, "Endako: Crane - Nanotech Boost", endako_cran
 
 """ Barlow """
 BARLOW_INVENTOR = LocationData(40, "Barlow: Inventor - Thermanator", barlow_inventor_rule)
-BARLOW_HOVERBIKE_RACE_TRANSMISSION = LocationData(41, "Barlow: Hoverbike Race Transmission", barlow_overbike_race_rule)
-BARLOW_HOVERBIKE_RACE_PB = LocationData(42, "Barlow: Hoverbike Race - Platinum Bolt", barlow_overbike_race_rule)
+BARLOW_HOVERBIKE_RACE_TRANSMISSION = LocationData(41, "Barlow: Hoverbike Race Transmission", barlow_hoverbike_race_rule)
+BARLOW_HOVERBIKE_RACE_PB = LocationData(42, "Barlow: Hoverbike Race - Platinum Bolt", barlow_hoverbike_race_rule)
 BARLOW_HOUND_CAVE_PB = LocationData(43, "Barlow: Hound Cave - Platinum Bolt", barlow_hound_cave_pb_rule)
 BARLOW_HOVERBIKE_RACE_2 = LocationData(
     251, "Barlow: Hoverbike Race - Intermediate Circuit",
+    barlow_hoverbike_race_rule,
     checked_flag_address=lambda ram: ram.barlow_hoverbike_victories + 0x1,
     enable_if=lambda options_dict: options_dict["extra_hoverbike_race_locations"]
 )
 BARLOW_HOVERBIKE_RACE_3 = LocationData(
     252, "Barlow: Hoverbike Race - Vukovar Circuit",
+    barlow_hoverbike_race_rule,
     checked_flag_address=lambda ram: ram.barlow_hoverbike_victories + 0x2,
     enable_if=lambda options_dict: options_dict["extra_hoverbike_race_locations"]
 )
 BARLOW_HOVERBIKE_RACE_4 = LocationData(
     253, "Barlow: Hoverbike Race - Assault Circuit",
+    barlow_hoverbike_race_rule,
     checked_flag_address=lambda ram: ram.barlow_hoverbike_victories + 0x3,
     enable_if=lambda options_dict: options_dict["extra_hoverbike_race_locations"]
 )
 BARLOW_HOVERBIKE_RACE_5 = LocationData(
     254, "Barlow: Hoverbike Race - Expert Circuit",
+    barlow_hoverbike_race_rule,
     checked_flag_address=lambda ram: ram.barlow_hoverbike_victories + 0x4,
     enable_if=lambda options_dict: options_dict["extra_hoverbike_race_locations"]
 )
@@ -279,21 +283,25 @@ JOBA_ARENA_IMPOSSIBLE_CHALLENGE = LocationData(
 # )
 JOBA_HOVERBIKE_RACE_2 = LocationData(
     261, "Joba: Hoverbike Race - Intermediate Circuit",
+    joba_hoverbike_race_rule,
     checked_flag_address=lambda ram: ram.joba_hoverbike_victories + 0x1,
     enable_if=lambda options_dict: options_dict["extra_hoverbike_race_locations"]
 )
 JOBA_HOVERBIKE_RACE_3 = LocationData(
     262, "Joba: Hoverbike Race - Joba Circuit",
+    joba_hoverbike_race_rule,
     checked_flag_address=lambda ram: ram.joba_hoverbike_victories + 0x2,
     enable_if=lambda options_dict: options_dict["extra_hoverbike_race_locations"]
 )
 JOBA_HOVERBIKE_RACE_4 = LocationData(
     263, "Joba: Hoverbike Race - Assault Circuit",
+    joba_hoverbike_race_rule,
     checked_flag_address=lambda ram: ram.joba_hoverbike_victories + 0x3,
     enable_if=lambda options_dict: options_dict["extra_hoverbike_race_locations"]
 )
 JOBA_HOVERBIKE_RACE_5 = LocationData(
     264, "Joba: Hoverbike Race - Expert Circuit",
+    joba_hoverbike_race_rule,
     checked_flag_address=lambda ram: ram.joba_hoverbike_victories + 0x4,
     enable_if=lambda options_dict: options_dict["extra_hoverbike_race_locations"]
 )

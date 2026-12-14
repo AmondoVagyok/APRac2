@@ -235,7 +235,7 @@ def barlow_inventor_rule(state: CollectionState, player: int) -> bool:
     return can_swingshot(state, player)
 
 
-def barlow_overbike_race_rule(state: CollectionState, player: int) -> bool:
+def barlow_hoverbike_race_rule(state: CollectionState, player: int) -> bool:
     if (can_improved_jump(state, player)
             and can_electrolyze(state, player)):
         return True
