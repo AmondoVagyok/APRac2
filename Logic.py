@@ -607,7 +607,8 @@ def joba_timed_dynamo_nt_rule(state: CollectionState, player: int) -> bool:
 
 
 def joba_arena_timed_lancer_60_rule(state: CollectionState, player: int) -> bool:
-    return can_lancer(state, player)
+    return (joba_arena_battle_rule(state, player)
+            and can_lancer(state, player))
 
 
 def todano_search_rocket_silo_rule(state: CollectionState, player: int) -> bool:

@@ -213,31 +213,37 @@ JOBA_HOVERBIKE_RACE_SHORTCUT_NT = LocationData(116, "Joba: Hoverbike Race Shortc
 JOBA_TIMED_DYNAMO_NT = LocationData(117, "Joba: Timed Dynamo Course - Nanotech Boost", joba_timed_dynamo_nt_rule)
 JOBA_ARENA_ARACHNOID_BATTLE = LocationData(
     231, "Joba: Arena Challenge - Arachnoid Battle",
+    joba_arena_battle_rule,
     checked_flag_address=lambda ram: ram.joba_battle_victories + 0x2,
     enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
 )
 JOBA_ARENA_DAMAGE_AVOIDANCE_CHALLENGE = LocationData(
     232, "Joba: Arena Challenge - Damage Avoidance Challenge - Don't Take A Hit!",
+    joba_arena_battle_rule,
     checked_flag_address=lambda ram: ram.joba_battle_victories + 0x3,
     enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
 )
 JOBA_ARENA_HAZARD_CAGE_MATCH = LocationData(
     233, "Joba: Arena Challenge - Hazard Cage Match - Look Out Below!",
+    joba_arena_battle_rule,
     checked_flag_address=lambda ram: ram.joba_battle_victories + 0x4,
     enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
 )
 JOBA_ARENA_TIME_CHALLENGE_90 = LocationData(
     234, "Joba: Arena Challenge - Time Challenge - Kill 90 Enemies in 90 Seconds",
+    joba_arena_battle_rule,
     checked_flag_address=lambda ram: ram.joba_battle_victories + 0x5,
     enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
 )
 JOBA_ARENA_MEGAPEDE_BATTLE = LocationData(
     235, "Joba: Arena Challenge - Megapede Battle",
+    joba_arena_battle_rule,
     checked_flag_address=lambda ram: ram.joba_battle_victories + 0x6,
     enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
 )
 JOBA_ARENA_WRENCH_CHALLENGE = LocationData(
     236, "Joba: Arena Challenge - Limited Weapon Challenge - Use Only The Wrench",
+    joba_arena_battle_rule,
     checked_flag_address=lambda ram: ram.joba_battle_victories + 0x7,
     enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
 )
@@ -249,21 +255,25 @@ JOBA_ARENA_TIMED_LANCER_60 = LocationData(
 )
 JOBA_ARENA_TIMED_MEGAPEDE = LocationData(
     238, "Joba: Arena Challenge - Timed Challenge - Kill Megapede in 3 Minutes",
+    joba_arena_battle_rule,
     checked_flag_address=lambda ram: ram.joba_battle_victories + 0x8,
     enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
 )
 JOBA_ARENA_IMPOSSIBLE_CHALLENGE = LocationData(
     239, "Joba: Arena Challenge - The Impossible Challenge",
+    joba_arena_battle_rule,
     checked_flag_address=lambda ram: ram.joba_battle_victories + 0x9,
     enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
 )
 # JOBA_ARENA_DAMAGE_AVOIDANCE = LocationData(
 #     240, "Joba: Arena Challenge - Damage Avoidance Challenge - Don't get hit by Megapede!",
+#     joba_arena_battle_rule,
 #     checked_flag_address=lambda ram: ram.joba_battle_victories + 0x1, # ???
 #     enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
 # )
 # JOBA_ARENA_TIMED_CAGE_MATCH_100 = LocationData(
 #     241, "Joba: Arena Challenge - Timed Cage Match Challenge - Kill 100 Enemies in 100 Seconds",
+#     joba_arena_battle_rule,
 #     checked_flag_address=lambda ram: ram.joba_battle_victories + 0x1, # ???
 #     enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
 # )
