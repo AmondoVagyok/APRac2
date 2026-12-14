@@ -60,11 +60,13 @@ MAKTAR_ARENA_MEGA_CHALLENGE = LocationData(
 )
 MAKTAR_ARENA_LANCER_CHALLENGE = LocationData(
     217, "Maktar: Arena Challenge - Limited Weapon Challenge - Use Only 200 Lancer Shots",
+    maktar_arena_lancer_challenge_rule,
     checked_flag_address=lambda ram: ram.maktar_battle_victories + 0x7,
     enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
 )
 MAKTAR_ARENA_NUKE_CHALLENGE = LocationData(
     218, "Maktar: Arena Challenge - Limited Weapon Challenge - Kill all enemies with 8 Mini-Nuke shots",
+    maktar_arena_nuke_challenge_rule,
     checked_flag_address=lambda ram: ram.maktar_battle_victories + 0x60, # outside of range ? 0x139649 ?
     enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
 )
@@ -241,6 +243,7 @@ JOBA_ARENA_WRENCH_CHALLENGE = LocationData(
 )
 JOBA_ARENA_TIMED_LANCER_60 = LocationData(
     237, "Joba: Arena Challenge - Timed Limited Weapon Challenge - Lancer all enemies in 60 seconds",
+    joba_arena_timed_lancer_60_rule,
     checked_flag_address=lambda ram: ram.joba_battle_victories + 0xA,
     enable_if=lambda options_dict: options_dict["extra_arena_challenge_locations"]
 )

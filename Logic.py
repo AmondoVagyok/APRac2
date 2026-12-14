@@ -67,6 +67,14 @@ def can_infiltrate(state: CollectionState, player: int) -> bool:
     return state.has(Items.INFILTRATOR.name, player)
 
 
+def can_lancer(state: CollectionState, player: int) -> bool:
+    return state.has(Items.LANCER.name, player)
+
+
+def can_gravity_bomb(state: CollectionState, player: int) -> bool:
+    return state.has(Items.GRAVITY_BOMB.name, player)
+
+
 def can_spiderbot(state: CollectionState, player: int) -> bool:
     if not state.multiworld.worlds[player].options.randomize_megacorp_vendor:
         return state.has(Items.JOBA_COORDS.name, player)
@@ -191,6 +199,14 @@ def maktar_jamming_array_pb_rule(state: CollectionState, player: int) -> bool:
         return can_charge(state, player)
 
     return False
+
+
+def maktar_arena_lancer_challenge_rule(state: CollectionState, player: int) -> bool:
+    return can_lancer(state, player)
+
+
+def maktar_arena_nuke_challenge_rule(state: CollectionState, player: int) -> bool:
+    return can_gravity_bomb(state, player)
 
 
 def endako_rescue_clank_rule(state: CollectionState, player: int) -> bool:
@@ -588,6 +604,10 @@ def joba_levitator_tower_pb_rule(state: CollectionState, player: int) -> bool:
 
 def joba_timed_dynamo_nt_rule(state: CollectionState, player: int) -> bool:
     return can_dynamo(state, player)
+
+
+def joba_arena_timed_lancer_60_rule(state: CollectionState, player: int) -> bool:
+    return can_lancer(state, player)
 
 
 def todano_search_rocket_silo_rule(state: CollectionState, player: int) -> bool:

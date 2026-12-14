@@ -15,6 +15,9 @@ def get_classification(item: ItemData, options: Rac2Options = None) -> ItemClass
     if options is not None:
         if options.glitch_logic_difficulty >= GLITCH_LOGIC_MEDIUM and item == Items.CHARGE_BOOTS:
             return ItemClassification.progression
+        if (options.extra_arena_challenge_locations
+                and item in [Items.LANCER, Items.GRAVITY_BOMB]):
+            return ItemClassification.progression
         if VictoryConditions.get_all_platinum_bolts in options.victory_conditions and item == Items.PLATINUM_BOLT:
             return ItemClassification.progression
         if VictoryConditions.get_all_weapons in options.victory_conditions and item in Items.LV1_WEAPONS:
