@@ -82,6 +82,12 @@ def can_clip(state: CollectionState, player: int) -> bool:
                           Items.MEGA_MEGATURRET_GLOVE.name,
                           Items.ULTRA_MEGATURRET_GLOVE.name], player)
 
+def can_lancer(state: CollectionState, player: int) -> bool:
+    return state.has(Items.LANCER.name, player)
+
+def can_gravity_bomb(state: CollectionState, player: int) -> bool:
+    return state.has(Items.GRAVITY_BOMB.name, player)
+
 
 def has_qwark_statuette(state: CollectionState, player: int) -> bool:
     return state.has(Items.QWARK_STATUETTE.name, player)
@@ -552,6 +558,11 @@ def joba_arena_battle_rule(state: CollectionState, player: int) -> bool:
         return (can_dynamo(state, player)
                 and can_levitate(state, player))
 
+    return False
+
+def joba_arena_lancer_rule(state: CollectionState, player: int) -> bool:
+    if joba_arena_battle_rule and state.has(Items.LANCER.name, player):
+        return True
     return False
 
 
