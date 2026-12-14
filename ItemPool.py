@@ -19,7 +19,7 @@ def get_classification(item: ItemData, options: Rac2Options = None) -> ItemClass
                 and item in [Items.LANCER, Items.GRAVITY_BOMB]):
             return ItemClassification.progression
         if VictoryConditions.get_all_platinum_bolts in options.victory_conditions and item == Items.PLATINUM_BOLT:
-            return ItemClassification.progression
+            return ItemClassification.progression_deprioritized_skip_balancing
         if VictoryConditions.get_all_weapons in options.victory_conditions and item in Items.LV1_WEAPONS:
             return ItemClassification.progression
         if VictoryConditions.get_all_gadgets in options.victory_conditions and item in Items.EQUIPMENT:
