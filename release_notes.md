@@ -8,7 +8,7 @@ This only works with the following version of the game for now:
 
 # AP World Installation
 0. Requires [Archipelago](https://github.com/ArchipelagoMW/Archipelago/releases/latest). Make sure you are up-to-date.
-1. Download the [{apworld_filename}]({apworld_download_url}), and double-click it to install. Restart Archipelago after installation.
+1. Download the [{APWORLD_FILENAME}]({APWORLD_DOWNLOAD_URL}), and double-click it to install. Restart Archipelago after installation.
 2. Use **Options Creator** or **Generate Template Options** in the Archipelago Launcher to create player option YAML files.
 3. Place your edited player option YAML files in the `Players` folder. Use **Browse Files...** in the Launcher to open the Archipelago directory.
 4. Make sure you have all required `.apworld` files, your player YAMLs, and any desired `host.yaml` settings ready before generating. (`server_password` is recommended for admin login.)
