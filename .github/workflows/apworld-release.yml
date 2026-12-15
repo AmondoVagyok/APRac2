@@ -1,5 +1,6 @@
 name: APWorld Release
 
+# This workflow comes from: https://github.com/jacobmix/Archipelago/blob/main/.github/workflows/apworld-release.yml
 # Be free to use, copy, edit or share this workflow.
 # You can change defaults or add sections.
 # Each branch can have their own completely different workflow.
@@ -105,6 +106,18 @@ on:
         type: boolean
         default: true
 
+      extra_release_files:
+        description: |
+          Extra files to attach to release, separated by '|'. Use repo-relative paths. Append ':branch' for file from branch (e.g. patches/stuff.patch|QoL.patch:main).
+        required: false
+        default: ""
+
+      extra_release_files_zip_name:
+        description: |
+          Optional ZIP filename for extra release files (blank = upload files individually).
+        required: false
+        default: ""
+
       include_changelog:
         description: |
           Include changes under the APWorld source directory in release notes.
@@ -115,7 +128,7 @@ on:
         description: |
           Release notes template path (blank = built-in template).
         required: false
-        default: ""
+        default: "Release notes.md"
 
       run_generation:
         description: |
@@ -126,7 +139,7 @@ on:
       fuzzer_preset:
         description: Fuzzer preset (presets are defined in the workflow)
         type: choice
-        default: "None"
+        default: "All at 500"
         options:
           - "None"
           - "Smoke"
@@ -154,9 +167,7 @@ on:
 
       fuzzer_meta:
         description: |
-          Optional meta YAML path, optionally followed by ':branch'.
-          Examples: 'meta.yaml' or 'config/fuzzer/meta.yaml:main'.
-          Blank disables meta.yaml. Without ':branch', the current workflow branch is used.
+          Optional meta YAML path, optionally followed by ':branch'. (e.g: 'meta.yaml' or 'config/fuzzer/meta.yaml:main') Blank disables meta.yaml.
         required: false
         default: ""
 
@@ -1291,12 +1302,34 @@ jobs:
               else:
                   print(f"{key}: unchanged")
 
-          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+          # Export manifest details used by the release-notes template.
+          authors = manifest.get("authors", [])
+          if isinstance(authors, list):
+              authors_text = ", ".join(
+                  str(author).replace("\r", " ").replace("\n", " ").strip()
+                  for author in authors
+                  if str(author).strip()
+              )
+          elif isinstance(authors, str):
+              authors_text = authors.replace("\r", " ").replace("\n", " ").strip()
+          else:
+              authors_text = ""
+
+          flags_text = ", ".join(flags)
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
               print(f"game={manifest['game']}", file=f)
+              print(f"world_version={manifest['world_version']}", file=f)
               print(
-                  f"world_version={manifest['world_version']}",
+                  f"minimum_ap_version={manifest.get('minimum_ap_version', '') or ''}",
                   file=f,
               )
+              print(
+                  f"maximum_ap_version={manifest.get('maximum_ap_version', '') or ''}",
+                  file=f,
+              )
+              print(f"authors={authors_text}", file=f)
+              print(f"flags={flags_text}", file=f)
               print(
                   f"manifest_path={manifest_path.as_posix()}",
                   file=f,
@@ -2206,6 +2239,16 @@ jobs:
           REPOSITORY: ${{ github.repository }}
           BRANCH: ${{ github.ref_name }}
           SOURCE_DIR: ${{ steps.world.outputs.source_dir }}
+          AP_VERSION: ${{ steps.ap_version.outputs.version }}
+          BUILD_ENVIRONMENT: ${{ inputs.build_environment }}
+          MINIMUM_AP_VERSION: ${{ steps.manifest.outputs.minimum_ap_version }}
+          MAXIMUM_AP_VERSION: ${{ steps.manifest.outputs.maximum_ap_version }}
+          AUTHORS: ${{ steps.manifest.outputs.authors }}
+          FLAGS: ${{ steps.manifest.outputs.flags }}
+          PRERELEASE: ${{ inputs.prerelease }}
+          INCLUDE_PLAYER_YAML: ${{ inputs.include_player_yaml }}
+          GITHUB_SERVER_URL: ${{ github.server_url }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
         run: |
           python <<'PY'
           import os
@@ -2219,6 +2262,9 @@ jobs:
           repository = os.environ["REPOSITORY"]
           branch = os.environ["BRANCH"]
           source_dir = os.environ["SOURCE_DIR"]
+          github_server_url = os.environ["GITHUB_SERVER_URL"].rstrip("/")
+          prerelease = os.environ["PRERELEASE"] == "true"
+          include_player_yaml = os.environ["INCLUDE_PLAYER_YAML"] == "true"
 
           print(f"APWorld:       {world}")
           print(f"Source dir:    {source_dir}")
@@ -2226,11 +2272,17 @@ jobs:
           print(f"Previous tag:  {previous or 'none'}")
 
           # --------------------------------------------------------------
-          # GitHub source/documentation URLs
+          # GitHub source, release, asset, ect URLs
           # --------------------------------------------------------------
 
-          source_path = Path(source_dir)
 
+          repository_url = f"{github_server_url}/{repository}"
+          branch_url = (
+              f"{repository_url}/tree/{quote(branch, safe='')}"
+          )
+          
+          source_path = Path(source_dir)
+          
           if source_dir == ".":
               source_url_path = ""
           else:
@@ -2238,31 +2290,122 @@ jobs:
                   quote(part)
                   for part in source_path.parts
               )
-
+          
+          source_url = branch_url
+          
           if source_url_path:
-              docs_url = (
-                  f"https://github.com/{repository}/tree/"
-                  f"{quote(branch)}/{source_url_path}/docs"
-              )
-          else:
-              docs_url = (
-                  f"https://github.com/{repository}/tree/"
-                  f"{quote(branch)}/docs"
-              )
-
+              source_url += f"/{source_url_path}"
+          
+          docs_url = f"{source_url}/docs"
           docs_markdown = f"[game-specific documentation]({docs_url})"
-
+          
+          tag = f"{world}-v{version}"
+          release_name = f"{os.environ['GAME']} APWorld release v{version}"
+          
+          release_url = (
+              f"{repository_url}/releases/tag/{quote(tag, safe='')}"
+          )
+          
+          apworld_filename = f"{world}.apworld"
+          
+          apworld_download_url = (
+              f"{repository_url}/releases/download/"
+              f"{quote(tag, safe='')}/{quote(apworld_filename, safe='')}"
+          )
+          
+          # Player YAML is optional.
+          player_yaml_filename = f"{world}.yaml" if include_player_yaml else ""
+          player_yaml_download_url = ""
+          
+          if include_player_yaml:
+              player_yaml_download_url = (
+                  f"{repository_url}/releases/download/"
+                  f"{quote(tag, safe='')}/{quote(player_yaml_filename, safe='')}"
+              )
+          
+          # Previous stable release.
+          previous_version = ""
+          previous_release_url = ""
+          
+          if previous:
+              previous_prefix = f"{world}-v"
+          
+              if previous.startswith(previous_prefix):
+                  previous_version = "v" + previous[len(previous_prefix):]
+              else:
+                  previous_version = previous
+          
+              previous_release_url = (
+                  f"{repository_url}/releases/tag/"
+                  f"{quote(previous, safe='')}"
+              )
+          
+          # Release comparison.
           compare_url = ""
-
+          
           if previous:
               compare_url = (
-                  f"https://github.com/{repository}/compare/"
+                  f"{repository_url}/compare/"
                   f"{quote(previous, safe='')}..."
-                  f"{quote(world + '-v' + version, safe='')}"
+                  f"{quote(tag, safe='')}"
               )
+          
+          # Repository and workflow links.
+          workflow_url = (
+              f"{github_server_url}/{repository}/actions/runs/"
+              f"{os.environ['GITHUB_RUN_ID']}"
+          )
+          
+          releases_url = f"{repository_url}/releases"
+          issues_url = f"{repository_url}/issues"
 
           # --------------------------------------------------------------
           # Load custom template
+          # --------------------------------------------------------------
+          # Release-note template variables
+          #
+          # Release identity and source:
+          # {VERSION}                 APWorld world_version being released.
+          # {GAME}                    Game name from archipelago.json.
+          # {WORLD}                   APWorld package/world identifier.
+          # {REPOSITORY}              GitHub repository in owner/name format.
+          # {BRANCH}                  Source branch selected for this run.
+          # {SOURCE_DIR}              Repository-relative APWorld source directory.
+          # {DOCS_URL}                URL to the source directory's docs folder.
+          # {COMPARE_URL}             Compare URL from the previous stable release;
+          #                           empty when there is no previous stable release.
+          #
+          # Release and download:
+          # {TAG}                     Tag assigned to this release (WORLD-vVERSION).
+          # {RELEASE_NAME}            Display name shown on the GitHub release page.
+          # {RELEASE_URL}             URL to this release's GitHub page.
+          # {APWORLD_FILENAME}        Filename of the .apworld release asset.
+          # {APWORLD_DOWNLOAD_URL}    Direct download URL for the .apworld asset.
+          # {PLAYER_YAML_FILENAME}    Generated player YAML filename, or empty if excluded.
+          # {PLAYER_YAML_DOWNLOAD_URL} Direct player YAML download URL, or empty if excluded.
+          # {PRERELEASE}              "true" or "false" according to the workflow input.
+          # {RELEASE_TYPE}            Human-readable "Pre-release" or "Stable release".
+          #
+          # Previous-release (all empty if no previous stable release):
+          # {PREVIOUS_TAG}            Previous stable release tag.
+          # {PREVIOUS_VERSION}        Previous stable APWorld version, including the 'v'.
+          # {PREVIOUS_RELEASE_URL}    URL to the previous stable GitHub release page.
+          #
+          # Repository and workflow:
+          # {REPOSITORY_URL}          Repository homepage URL.
+          # {BRANCH_URL}              GitHub tree URL for the selected source branch.
+          # {SOURCE_URL}              GitHub tree URL for the APWorld source directory.
+          # {WORKFLOW_URL}            URL to this GitHub Actions run.
+          # {RELEASES_URL}            URL to the repository's complete releases list.
+          # {ISSUES_URL}              URL to the repository's issue tracker.
+          #
+          # Build and manifest:
+          # {AP_VERSION}              Archipelago version used by the build environment.
+          # {BUILD_ENVIRONMENT}       Selected AP build source: latest, main, or local.
+          # {MINIMUM_AP_VERSION}      Manifest minimum_ap_version, or empty if unset.
+          # {MAXIMUM_AP_VERSION}      Manifest maximum_ap_version, or empty if unset.
+          # {AUTHORS}                 Manifest authors formatted as a comma-separated list.
+          # {FLAGS}                   Manifest flags formatted as a comma-separated list.
           # --------------------------------------------------------------
 
           notes_file = os.environ["NOTES_FILE"]
@@ -2277,6 +2420,7 @@ jobs:
                   )
 
           variables = {
+              # Release identity and source information
               "{VERSION}": version,
               "{GAME}": os.environ["GAME"],
               "{WORLD}": world,
@@ -2285,6 +2429,38 @@ jobs:
               "{SOURCE_DIR}": source_dir,
               "{DOCS_URL}": docs_url,
               "{COMPARE_URL}": compare_url,
+
+              # Release and download information
+              "{TAG}": tag,
+              "{RELEASE_NAME}": release_name,
+              "{RELEASE_URL}": release_url,
+              "{APWORLD_FILENAME}": apworld_filename,
+              "{APWORLD_DOWNLOAD_URL}": apworld_download_url,
+              "{PLAYER_YAML_FILENAME}": player_yaml_filename,
+              "{PLAYER_YAML_DOWNLOAD_URL}": player_yaml_download_url,
+              "{PRERELEASE}": str(prerelease).lower(),
+              "{RELEASE_TYPE}": "Pre-release" if prerelease else "Stable release",
+
+              # Previous-release information
+              "{PREVIOUS_TAG}": previous,
+              "{PREVIOUS_VERSION}": previous_version,
+              "{PREVIOUS_RELEASE_URL}": previous_release_url,
+
+              # Repository and workflow links
+              "{REPOSITORY_URL}": repository_url,
+              "{BRANCH_URL}": branch_url,
+              "{SOURCE_URL}": source_url,
+              "{WORKFLOW_URL}": workflow_url,
+              "{RELEASES_URL}": releases_url,
+              "{ISSUES_URL}": issues_url,
+
+              # Build and manifest information
+              "{AP_VERSION}": os.environ["AP_VERSION"],
+              "{BUILD_ENVIRONMENT}": os.environ["BUILD_ENVIRONMENT"],
+              "{MINIMUM_AP_VERSION}": os.environ["MINIMUM_AP_VERSION"],
+              "{MAXIMUM_AP_VERSION}": os.environ["MAXIMUM_AP_VERSION"],
+              "{AUTHORS}": os.environ["AUTHORS"],
+              "{FLAGS}": os.environ["FLAGS"],
           }
 
           if template:
@@ -2297,7 +2473,7 @@ jobs:
               notes = f"""## Installation & Setup
 
           - Requires [Archipelago](https://github.com/ArchipelagoMW/Archipelago/releases/latest). Make sure you are up-to-date.
-          - Download the `.apworld` file below and double-click it to install. Restart Archipelago after installation.
+          - Download the [{apworld_filename}]({apworld_download_url}) file below and double-click it to install. Restart Archipelago after installation.
           - Use **Options Creator** or **Generate Template Options** in the Archipelago Launcher to create player option YAML files.
           - Place your edited player option YAML files in the `Players` folder. Use **Browse Files...** in the Launcher to open the Archipelago directory.
           - Make sure you have all required `.apworld` files, your player YAMLs, and any desired `host.yaml` settings ready before generating. (`server_password` is recommended for admin login.)
@@ -2418,6 +2594,9 @@ jobs:
         env:
           BUILD_ROOT: ${{ steps.build_root.outputs.build_root }}
           INCLUDE_PLAYER_YAML: ${{ inputs.include_player_yaml }}
+          EXTRA_RELEASE_FILES: ${{ inputs.extra_release_files }}
+          EXTRA_RELEASE_FILES_ZIP_NAME: ${{ inputs.extra_release_files_zip_name }}
+          CURRENT_BRANCH: ${{ github.ref_name }}
           WORLD: ${{ steps.world.outputs.world }}
         run: |
           mkdir -p release_files
@@ -2436,6 +2615,198 @@ jobs:
               "${WORLD}.yaml" \
               "release_files/${WORLD}.yaml"
           fi
+
+          # Add optional extra release assets. Input paths are relative to the
+          # repository root and separated with '|'. Add ':branch' to read a
+          # file from another branch. ZIP mode preserves the repository paths.
+          python <<'PY'
+          import os
+          import subprocess
+          import zipfile
+          from pathlib import Path, PurePosixPath
+
+          workspace = Path(os.environ["GITHUB_WORKSPACE"]).resolve()
+          release_dir = (workspace / "release_files").resolve()
+          raw_files = os.environ["EXTRA_RELEASE_FILES"].strip()
+          zip_name = os.environ["EXTRA_RELEASE_FILES_ZIP_NAME"].strip()
+          current_branch = os.environ["CURRENT_BRANCH"]
+
+          requested = [
+              item.strip()
+              for item in raw_files.split("|")
+              if item.strip()
+          ]
+
+          if not requested:
+              print("No extra release files requested.")
+          else:
+              sources = []
+              seen_paths = set()
+              fetched_commits = {}
+
+              for item in requested:
+                  if ":" in item:
+                      path_text, branch = item.rsplit(":", 1)
+                      path_text = path_text.strip()
+                      branch = branch.strip() or current_branch
+                  else:
+                      path_text = item
+                      branch = current_branch
+
+                  path_text = path_text.replace("\\", "/")
+                  relative = PurePosixPath(path_text)
+
+                  if (
+                      not path_text
+                      or relative.is_absolute()
+                      or ".." in relative.parts
+                      or path_text == "."
+                      or not relative.parts
+                  ):
+                      raise SystemExit(
+                          "Extra release file must be a repository-relative file path "
+                          f"without '..': {item}"
+                      )
+
+                  if relative.parts[0] == "release_files":
+                      raise SystemExit(
+                          f"Extra release file may not be inside release_files/: {item}"
+                      )
+
+                  check_branch = subprocess.run(
+                      ["git", "check-ref-format", "--branch", branch],
+                      capture_output=True,
+                      text=True,
+                  )
+                  if check_branch.returncode != 0:
+                      raise SystemExit(f"Invalid branch in extra release file: {branch}")
+
+                  if branch == current_branch:
+                      source = (workspace / Path(*relative.parts)).resolve()
+
+                      if workspace not in source.parents or not source.is_file():
+                          raise SystemExit(
+                              f"Extra release file does not exist in branch '{branch}': {path_text}"
+                          )
+
+                      if release_dir == source or release_dir in source.parents:
+                          raise SystemExit(
+                              f"Extra release file may not resolve inside release_files/: {item}"
+                          )
+
+                      data = source.read_bytes()
+                  else:
+                      if branch not in fetched_commits:
+                          fetch = subprocess.run(
+                              ["git", "fetch", "--no-tags", "origin", f"refs/heads/{branch}"],
+                              capture_output=True,
+                              text=True,
+                          )
+                          if fetch.returncode != 0:
+                              raise SystemExit(
+                                  f"Could not fetch branch '{branch}' for extra release files: "
+                                  f"{fetch.stderr.strip()}"
+                              )
+
+                          revision = subprocess.run(
+                              ["git", "rev-parse", "FETCH_HEAD"],
+                              capture_output=True,
+                              text=True,
+                          )
+                          if revision.returncode != 0:
+                              raise SystemExit(
+                                  f"Could not resolve fetched branch '{branch}'."
+                              )
+
+                          fetched_commits[branch] = revision.stdout.strip()
+
+                      show = subprocess.run(
+                          [
+                              "git",
+                              "show",
+                              f"{fetched_commits[branch]}:{relative.as_posix()}",
+                          ],
+                          capture_output=True,
+                      )
+                      if show.returncode != 0:
+                          raise SystemExit(
+                              f"Could not read '{path_text}' from branch '{branch}'."
+                          )
+
+                      data = show.stdout
+
+                  archive_name = relative.as_posix()
+
+                  if archive_name in seen_paths:
+                      raise SystemExit(
+                          f"Extra release file path was listed more than once: {item}"
+                      )
+
+                  seen_paths.add(archive_name)
+                  sources.append((data, relative, branch))
+                  print(f"Resolved extra file: {archive_name} (branch: {branch})")
+
+              if zip_name:
+                  # Treat the input as a filename, not a path, so the ZIP is
+                  # always created directly inside release_files/.
+                  if (
+                      Path(zip_name).name != zip_name
+                      or "/" in zip_name
+                      or "\\" in zip_name
+                      or zip_name in (".", "..")
+                  ):
+                      raise SystemExit(
+                          "ZIP name must be a filename without directory components."
+                      )
+
+                  if not zip_name.lower().endswith(".zip"):
+                      zip_name += ".zip"
+
+                  archive = release_dir / zip_name
+
+                  if archive.exists():
+                      raise SystemExit(
+                          f"Refusing to overwrite an existing release asset: {archive.name}"
+                      )
+
+                  with zipfile.ZipFile(
+                      archive,
+                      "w",
+                      compression=zipfile.ZIP_DEFLATED,
+                  ) as output:
+                      for data, relative, branch in sources:
+                          output.writestr(relative.as_posix(), data)
+                          print(
+                              f"Added to ZIP: {relative.as_posix()} (branch: {branch})"
+                          )
+
+                  print(f"Created release archive: {archive}")
+              else:
+                  destinations = set()
+
+                  for data, relative, branch in sources:
+                      asset_name = relative.name
+
+                      if asset_name in destinations:
+                          raise SystemExit(
+                              f"Multiple extra files have the same filename '{asset_name}'. "
+                              "Use ZIP mode to preserve their directory paths."
+                          )
+
+                      destination = release_dir / asset_name
+
+                      if destination.exists():
+                          raise SystemExit(
+                              f"Refusing to overwrite an existing release asset: {asset_name}"
+                          )
+
+                      destination.write_bytes(data)
+                      destinations.add(asset_name)
+                      print(
+                          f"Added release asset: {relative.as_posix()} (branch: {branch})"
+                      )
+
+          PY
 
           echo "Release files:"
           ls -lh release_files
