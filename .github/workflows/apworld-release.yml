@@ -128,7 +128,7 @@ on:
         description: |
           Release notes template path (blank = built-in template).
         required: false
-        default: "Release notes.md"
+        default: "release_notes.md"
 
       run_generation:
         description: |
@@ -492,6 +492,7 @@ jobs:
             --exclude='.pytest_cache/' \
             --exclude='__pycache__/' \
             --exclude='*.pyc' \
+             --exclude='*.md' \
             "$SOURCE_DIR/" \
             "$DESTINATION/"
 
