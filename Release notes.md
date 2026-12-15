@@ -7,18 +7,17 @@ This only works with the following version of the game for now:
 - MD5: ``3CBBB5127EE8A0BE93EF0876F7781EE8``
 
 # AP World Installation
-0. Download & install [Archipelago Launcher](https://github.com/ArchipelagoMW/Archipelago/releases/latest).
-1. Downloaded ``rac2.apworld`` file from the release assets below.
-2. Double-click the ``rac2.apworld`` to install it to your local Archipelago's ``custom_worlds`` folder.
-3. Restart the Archipelago Launcher
-4. Create your player yaml options with the Options Creator in the launcher.
-5. Save player yamls to ``Players`` folder or send to person hosting.
-   - Hoster generates multiworld with all player yamls in the ``Players`` folder.
-   - Self host or upload gen from ``output`` to <https://archipelago.gg/uploads>, and share room/connection info.
-6. Open ``.aprac2`` with Archipelago or after opening the "Ratchet and Clank 2 Client".
+0. Requires [Archipelago](https://github.com/ArchipelagoMW/Archipelago/releases/latest). Make sure you are up-to-date.
+1. Download the [{apworld_filename}]({apworld_download_url}), and double-click it to install. Restart Archipelago after installation.
+2. Use **Options Creator** or **Generate Template Options** in the Archipelago Launcher to create player option YAML files.
+3. Place your edited player option YAML files in the `Players` folder. Use **Browse Files...** in the Launcher to open the Archipelago directory.
+4. Make sure you have all required `.apworld` files, your player YAMLs, and any desired `host.yaml` settings ready before generating. (`server_password` is recommended for admin login.)
+5. Click **Generate** to create a multiworld `.zip` in the `output` folder.
+6. Upload the generated `.zip` to https://archipelago.gg/uploads or self-host it. Self-hosting requires port forwarding.
+7. Open ``.aprac2`` with Archipelago or select it after opening the "Ratchet and Clank 2 Client".
    - Will be asked for iso, and other ``host.yaml`` options now if not setup.
      - MAKE SURE THE RAC2 ISO COPIED TO YOUR ARCHIPELGO FOLDER IS FULLY COPIED OR MANUALLY COPY ONE OVER!
-7. Should auto connect. Else redownload patch or manually connect with client. (Using slot name, password if set, and IP/URL & port)
+8. Should auto connect. Else redownload patch or manually connect with client. (Using slot name, password if set, and IP/URL & port)
    - Tip. You can connect instantly with: ``<SLOT_NAME>:None@<IP/URL>:<PORT>``
 Example: ``CoolPlayer:CoolerPassword@archipelago.gg:38281`` (``None`` works if no password is set)
 ### PCSX2 Settings
