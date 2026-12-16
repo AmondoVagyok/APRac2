@@ -67,6 +67,14 @@ def can_infiltrate(state: CollectionState, player: int) -> bool:
     return state.has(Items.INFILTRATOR.name, player)
 
 
+def can_lancer(state: CollectionState, player: int) -> bool:
+    return state.has(Items.LANCER.name, player)
+
+
+def can_gravity_bomb(state: CollectionState, player: int) -> bool:
+    return state.has(Items.GRAVITY_BOMB.name, player)
+
+
 def can_spiderbot(state: CollectionState, player: int) -> bool:
     if not state.multiworld.worlds[player].options.randomize_megacorp_vendor:
         return state.has(Items.JOBA_COORDS.name, player)
@@ -193,6 +201,14 @@ def maktar_jamming_array_pb_rule(state: CollectionState, player: int) -> bool:
     return False
 
 
+def maktar_arena_lancer_challenge_rule(state: CollectionState, player: int) -> bool:
+    return can_lancer(state, player)
+
+
+def maktar_arena_nuke_challenge_rule(state: CollectionState, player: int) -> bool:
+    return can_gravity_bomb(state, player)
+
+
 def endako_rescue_clank_rule(state: CollectionState, player: int) -> bool:
     return can_electrolyze(state, player)
 
@@ -219,7 +235,7 @@ def barlow_inventor_rule(state: CollectionState, player: int) -> bool:
     return can_swingshot(state, player)
 
 
-def barlow_overbike_race_rule(state: CollectionState, player: int) -> bool:
+def barlow_hoverbike_race_rule(state: CollectionState, player: int) -> bool:
     if (can_improved_jump(state, player)
             and can_electrolyze(state, player)):
         return True
@@ -590,6 +606,11 @@ def joba_timed_dynamo_nt_rule(state: CollectionState, player: int) -> bool:
     return can_dynamo(state, player)
 
 
+def joba_arena_timed_lancer_60_rule(state: CollectionState, player: int) -> bool:
+    return (joba_arena_battle_rule(state, player)
+            and can_lancer(state, player))
+
+
 def todano_search_rocket_silo_rule(state: CollectionState, player: int) -> bool:
     if (can_electrolyze(state, player)
             and can_infiltrate(state, player)
@@ -661,26 +682,79 @@ def todano_rocket_silo_nt_rule(state: CollectionState, player: int) -> bool:
 
 def boldan_find_fizzwidget_rule(state: CollectionState, player: int) -> bool:
     # TODO can we sideflip hyperstrike to skip the levitator ?
-    return (can_levitate(state, player)
+    if (can_levitate(state, player)
             and can_swingshot(state, player)
-            and can_gravity(state, player))
+            and can_gravity(state, player)):
+        return True
+
+    options = get_options(state, player)
+
+    if options.glitch_logic_difficulty >= GLITCH_LOGIC_HARD:
+        # can do slope interception on the right side when facing the staircase, opposite of megacorp location
+        if (can_swingshot(state, player)
+                and can_gravity(state, player)):
+            return True
+
+    if options.glitch_logic_difficulty >= GLITCH_LOGIC_MEDIUM:
+        # can do heli-pack on the right side when facing the staircase, opposite of megacorp location
+        return (can_swingshot(state, player)
+                and can_gravity(state, player)
+                and can_heli(state, player))
+    return False
 
 
 def boldan_spiderbot_alley_pb_rule(state: CollectionState, player: int) -> bool:
     # TODO can we sideflip hyperstrike to skip the levitator ? can we clip ?
-    return (can_levitate(state, player)
-            and can_spiderbot(state, player))
+    if (can_levitate(state, player)
+            and can_spiderbot(state, player)):
+        return True
+
+    options = get_options(state, player)
+
+    if options.glitch_logic_difficulty >= GLITCH_LOGIC_MEDIUM:
+        # can also so heli-pack on the plant to the left of the wall (side here Ratchet goes to collect the bolt)
+        return can_heli(state, player)
+
+    return False
 
 
 def boldan_floating_platform_rule(state: CollectionState, player: int) -> bool:
     # TODO can we sideflip hyperstrike to skip the levitator ?
-    return (can_levitate(state, player)
-            and can_gravity(state, player))
+    if (can_levitate(state, player)
+            and can_gravity(state, player)):
+        return True
+
+    options = get_options(state, player)
+
+    if options.glitch_logic_difficulty >= GLITCH_LOGIC_HARD:
+        # can do slope interception on the right side when facing the staircase, opposite of megacorp location
+        if can_gravity(state, player):
+            return True
+
+    if options.glitch_logic_difficulty >= GLITCH_LOGIC_MEDIUM:
+        # heli again
+        return (can_heli(state, player)
+                and can_gravity(state, player))
+
+    return False
 
 
 def boldan_fountain_nt_rule(state: CollectionState, player: int) -> bool:
     # TODO can we sideflip hyperstrike to skip the levitator ?
-    return can_levitate(state, player)
+    if can_levitate(state, player):
+        return True
+
+    options = get_options(state, player)
+
+    if options.glitch_logic_difficulty >= GLITCH_LOGIC_HARD:
+        # can do slope interception on the right side when facing the staircase, opposite of megacorp location
+        return True
+
+    if options.glitch_logic_difficulty >= GLITCH_LOGIC_MEDIUM:
+        # heli again
+        return can_heli(state, player)
+
+    return False
 
 
 def aranos_control_room_rule(state: CollectionState, player: int) -> bool:
@@ -854,15 +928,15 @@ def damosel_frozen_mountain_pb_rule(state: CollectionState, player: int) -> bool
 
     if options.glitch_logic_difficulty >= GLITCH_LOGIC_HARD:
         # grind on train rails and wrench jump
-        if (can_charge(state, player)
-                and can_grind(state, player)):
+        # can walk on frozen water to skip grind boots
+        if can_charge(state, player):
             return True
 
     if options.glitch_logic_difficulty >= GLITCH_LOGIC_MEDIUM:
         # double jumps
+        # grind boots skip
         if (can_swingshot(state, player)
-                and can_thermanate(state, player)
-                and can_grind(state, player)):
+                and can_thermanate(state, player)):
             return True
 
     return False
@@ -894,13 +968,31 @@ def damosel_pyramid_pb_rule(state: CollectionState, player: int) -> bool:
 
 def grelbin_find_angela_rule(state: CollectionState, player: int) -> bool:
     # TODO sideflip hyperstrike ?
-    return can_hypnotize(state, player)
+    if can_hypnotize(state, player):
+        return True
+
+    options = get_options(state, player)
+
+    if options.glitch_logic_difficulty >= GLITCH_LOGIC_MEDIUM:
+        # heli jumps between Angela's home and right tunnel
+        return can_heli(state, player)
+
+    return False
 
 
 def grelbin_mystic_more_moonstones_rule(state: CollectionState, player: int) -> bool:
     # TODO clip through infiltrator gate ?
-    return (can_glide(state, player)
-            and can_infiltrate(state, player))
+    if (can_glide(state, player)
+            and can_infiltrate(state, player)):
+        return True
+
+    options = get_options(state, player)
+
+    if options.glitch_logic_difficulty >= GLITCH_LOGIC_MEDIUM:
+        # heli jumps under the bridge nearest to the left tunnel
+        return can_heli(state, player)
+
+    return False
 
 
 def grelbin_ice_plains_pb_rule(state: CollectionState, player: int) -> bool:
@@ -908,7 +1000,16 @@ def grelbin_ice_plains_pb_rule(state: CollectionState, player: int) -> bool:
 
 
 def grelbin_underwater_tunnel_pb_rule(state: CollectionState, player: int) -> bool:
-    return can_hypnotize(state, player)
+    if can_hypnotize(state, player):
+        return True
+
+    options = get_options(state, player)
+
+    if options.glitch_logic_difficulty >= GLITCH_LOGIC_MEDIUM:
+        # same skip as Angela
+        return can_heli(state, player)
+
+    return False
 
 
 def grelbin_yeti_cave_pb_rule(state: CollectionState, player: int) -> bool:

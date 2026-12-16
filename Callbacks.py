@@ -136,12 +136,15 @@ def replace_text(ctx: 'Rac2Context', ap_connected: bool):
 
         elif ctx.current_planet is Rac2Planet.Maktar_Nebula:
             item_name = get_rich_item_name_from_location(ctx, Locations.MAKTAR_ARENA_CHALLENGE.location_id)
+            manager.inject(0x2F48, f"Battle for {item_name}")
             manager.inject(0x2F46, f"You have earned {item_name}")
+            process_arena_text(manager, ctx, [0])
 
         elif ctx.current_planet is Rac2Planet.Barlow:
             item_name = get_rich_item_name_from_location(ctx, Locations.BARLOW_INVENTOR.location_id)
             manager.inject(0x27A0, wrap_for_hud(f"You need %d bolts for {item_name}"))
             manager.inject(0x279F, wrap_for_hud(f"\x12 Buy {item_name} for %d bolts"))
+            process_race_text(manager, ctx)
 
         elif ctx.current_planet is Rac2Planet.Notak:
             item_name = get_rich_item_name_from_location(ctx, Locations.NOTAK_WORKER_BOTS.location_id)
@@ -158,6 +161,8 @@ def replace_text(ctx: 'Rac2Context', ap_connected: bool):
             item_name = get_rich_item_name_from_location(ctx, Locations.JOBA_ARENA_CAGE_MATCH.location_id)
             manager.inject(0x2F67, f"Cage Match for {item_name}")
             manager.inject(0x2F97, f"You have earned {item_name}")
+            process_arena_text(manager, ctx, [0, 1])
+            process_race_text(manager, ctx)
 
         elif ctx.current_planet is Rac2Planet.Todano:
             item_name = get_rich_item_name_from_location(ctx, Locations.TODANO_STUART_ZURGO_TRADE.location_id)
@@ -228,6 +233,47 @@ def process_spaceship_text(manager: TextManager, ctx: 'Rac2Context'):
     else:
         text = f"{COLOR_GREEN}Perfect race reward already obtained"
     manager.inject(data.challenge_descriptions[3], wrap_for_spaceship_menu(text))
+
+
+def process_arena_text(manager: TextManager, ctx: 'Rac2Context', ignored_challenges: list):
+    data = Planets.ARENA_SYSTEMS.get(ctx.current_planet, None)
+    if data is None:
+        return
+    extra_locations = ctx.slot_data.get("extra_arena_challenge_locations", False)
+
+    if not extra_locations:
+        return
+
+    for i in range(len(data.challenge_locations)):
+        if i in ignored_challenges:
+            continue
+
+        item_name = get_rich_item_name_from_location(ctx, data.challenge_locations[i])
+
+        if data.challenge_locations[i] in ctx.checked_locations:
+            text = wrap_for_arena_menu(data.challenge_descriptions[i] + f"{COLOR_WHITE} - {COLOR_GREEN}First completion reward already obtained")
+            manager.inject(data.challenge_description_offsets[i], text)
+        else:
+            text = wrap_for_arena_menu(data.challenge_descriptions[i] + f"{COLOR_WHITE} - {item_name} on first completion")
+            manager.inject(data.challenge_description_offsets[i], text)
+
+
+def process_race_text(manager: TextManager, ctx: 'Rac2Context'):
+    data = Planets.RACE_SYSTEMS.get(ctx.current_planet, None)
+    if data is None:
+        return
+    extra_locations = ctx.slot_data.get("extra_hoverbike_race_locations", False)
+
+    length = extra_locations and len(data.challenge_locations) or 1
+
+    for i in range(length):
+        item_name = get_rich_item_name_from_location(ctx, data.challenge_locations[i])
+
+        if data.challenge_locations[i] in ctx.checked_locations:
+            text = f"{COLOR_GREEN}Reward already obtained"
+        else:
+            text = item_name
+        manager.inject(data.challenge_description_offsets[i], text)
 
 
 def handle_vendor(ctx: "Rac2Context"):

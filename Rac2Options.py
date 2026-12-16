@@ -98,6 +98,18 @@ class ExtraSpaceshipChallengeLocations(Toggle):
     display_name = "Extra Spaceship Challenge Locations"
 
 
+class ExtraArenaChallengeLocations(Toggle):
+    """In the vanilla game, only the first challenge gives an item as a reward.
+    If enabled, this option makes all arena challenges reward an item on first completion."""
+    display_name = "Extra Arena Challenge Locations"
+
+
+class ExtraHoverbikeRaceLocations(Toggle):
+    """In the vanilla game, only the first race gives an item as a
+    reward. If enabled, this option makes all hoverbike races reward an item on first completion."""
+    display_name = "Extra Hoverbike Race Locations"
+
+
 class ExtendWeaponProgression(Toggle):
     """If enabled, make all weapon tiers obtainable through weapon experience. This means LV2 (orange) weapons can
     upgrade into LV3 (yellow) weapons, which can then upgrade into LV4 (blue) weapons.
@@ -187,6 +199,8 @@ class Rac2Options(PerGameCommonOptions):
     nanotech_xp_multiplier: NanotechExperienceMultiplier
     weapon_xp_multiplier: WeaponExperienceMultiplier
     extra_spaceship_challenge_locations: ExtraSpaceshipChallengeLocations
+    extra_arena_challenge_locations: ExtraArenaChallengeLocations
+    extra_hoverbike_race_locations: ExtraHoverbikeRaceLocations
     extend_weapon_progression: ExtendWeaponProgression
     glitch_logic_difficulty: GlitchLogicDifficulty
     victory_conditions: VictoryConditions

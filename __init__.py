@@ -132,6 +132,8 @@ class Rac2World(World):
                     self.options.nanotech_xp_multiplier.value = slot_data["nanotech_xp_multiplier"]
                     self.options.weapon_xp_multiplier.value = slot_data["weapon_xp_multiplier"]
                     self.options.extra_spaceship_challenge_locations.value = slot_data["extra_spaceship_challenge_locations"]
+                    self.options.extra_arena_challenge_locations.value = slot_data["extra_arena_challenge_locations"]
+                    self.options.extra_hoverbike_race_locations.value = slot_data["extra_hoverbike_race_locations"]
                     self.options.extend_weapon_progression.value = slot_data["extend_weapon_progression"]
                     self.options.glitch_logic_difficulty.value = slot_data["glitch_logic_difficulty"]
                     self.options.victory_conditions.value = slot_data["victory_conditions"]
@@ -171,7 +173,7 @@ class Rac2World(World):
         remain = len(unfilled) - len(items_to_add)
         assert remain >= 0, "There are more items than locations. This is not supported."
         print(f"[RAC2 Debug] Not enough items to fill all locations. Adding {remain} filler items to the item pool")
-        if VictoryConditions.defeat_protopet not in self.options.victory_conditions: # TODO rework this to better handle the mutated protopet check
+        if self.options.victory_conditions and VictoryConditions.defeat_protopet not in self.options.victory_conditions: # TODO rework this to better handle the mutated protopet check
             remain += 1
         for _ in range(remain):
             items_to_add.append(self.create_item(Items.BOLT_PACK.name, ItemClassification.filler))
@@ -242,6 +244,8 @@ class Rac2World(World):
             "nanotech_xp_multiplier",
             "weapon_xp_multiplier",
             "extra_spaceship_challenge_locations",
+            "extra_arena_challenge_locations",
+            "extra_hoverbike_race_locations",
             "extend_weapon_progression",
             "glitch_logic_difficulty",
             "victory_conditions",

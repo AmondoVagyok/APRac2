@@ -4,7 +4,7 @@ from BaseClasses import ItemClassification, Item
 
 from .data import Items, Locations
 from .data.Items import CoordData, EquipmentData, ProgressiveUpgradeData, ItemData
-from .Logic import GLITCH_LOGIC_HARD
+from .Logic import GLITCH_LOGIC_MEDIUM, GLITCH_LOGIC_EXPERT
 from .Rac2Options import Rac2Options, StartableCoords, StartingWeapons, VictoryConditions
 
 if TYPE_CHECKING:
@@ -13,10 +13,15 @@ if TYPE_CHECKING:
 
 def get_classification(item: ItemData, options: Rac2Options = None) -> ItemClassification:
     if options is not None:
+        if options.glitch_logic_difficulty >= GLITCH_LOGIC_EXPERT and item == Items.HOVERBOMB_GUN:
+            return ItemClassification.progression
         if options.glitch_logic_difficulty >= GLITCH_LOGIC_MEDIUM and item == Items.CHARGE_BOOTS:
             return ItemClassification.progression
-        if VictoryConditions.get_all_platinum_bolts in options.victory_conditions and item == Items.PLATINUM_BOLT:
+        if (options.extra_arena_challenge_locations
+                and item in [Items.LANCER, Items.GRAVITY_BOMB]):
             return ItemClassification.progression
+        if VictoryConditions.get_all_platinum_bolts in options.victory_conditions and item == Items.PLATINUM_BOLT:
+            return ItemClassification.progression_deprioritized_skip_balancing
         if VictoryConditions.get_all_weapons in options.victory_conditions and item in Items.LV1_WEAPONS:
             return ItemClassification.progression
         if VictoryConditions.get_all_gadgets in options.victory_conditions and item in Items.EQUIPMENT:
@@ -122,10 +127,16 @@ def create_equipment(world: "Rac2World") -> list["Item"]:
     if world.options.randomize_megacorp_vendor:
         equipment_to_add += [i for i in Items.MEGACORP_VENDOR_WEAPONS if i not in world.starting_weapons]
     else:
-        mapping: list[tuple[Locations.LocationData, Items.WeaponData]] = zip(Locations.MEGACORP_VENDOR_LOCATIONS, Items.MEGACORP_VENDOR_WEAPONS)
+        vendor_locations = Locations.MEGACORP_VENDOR_LOCATIONS
+        vendor_weapons = Items.MEGACORP_VENDOR_WEAPONS
+        mapping: list[tuple[Locations.LocationData, Items.WeaponData]] = zip(vendor_locations, vendor_weapons)
         for loc, item in mapping:
             location = world.multiworld.get_location(loc.name, world.player)
             location.place_locked_item(world.create_item(item.name))
+
+        # Clank Zapper has no vanilla Megacorp vendor location.
+        # Keep any unmatched vendor weapons in the shuffled pool.
+        equipment_to_add += vendor_weapons[len(vendor_locations):]
 
     # Misc Weapons
     equipment_to_add += [Items.SHEEPINATOR]
