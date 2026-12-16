@@ -8,6 +8,7 @@ from Options import (
     Range,
     OptionSet,
     ItemSet,
+    OptionGroup,
 )
 from dataclasses import dataclass
 
@@ -205,3 +206,34 @@ class Rac2Options(PerGameCommonOptions):
     glitch_logic_difficulty: GlitchLogicDifficulty
     victory_conditions: VictoryConditions
     startable_coords: StartableCoords
+
+rac2_option_groups = [
+    OptionGroup("RAC2 Game Options",[
+        StartableCoords,
+        VictoryConditions,
+        GlitchLogicDifficulty,
+        FreeChallengeSelection,
+        SkipWupashNebula
+    ]),
+    OptionGroup("RAC2 Item Options", [
+        StartingWeapons,
+        ExtendWeaponProgression
+    ]),
+    OptionGroup("RAC2 Location Options", [
+        ExtraSpaceshipChallengeLocations,
+        ExtraArenaChallengeLocations,
+        ExtraHoverbikeRaceLocations
+    ]),
+    OptionGroup("RAC2 Vendor Options", [
+        RandomizeMegacorpVendor,
+        RandomizeGadgetronVendor,
+        ExcludeVeryExpensiveItems
+    ]),
+    OptionGroup("RAC2 Helper Options",[
+        EnableBoltMultiplier,
+        NanotechExperienceMultiplier,
+        WeaponExperienceMultiplier,
+        NoRevisitRewardChange,
+        NoKillRewardDegradation
+    ])
+]

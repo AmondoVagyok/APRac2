@@ -12,7 +12,7 @@ import settings
 from worlds.AutoWorld import World, WebWorld
 from BaseClasses import Item, Tutorial, ItemClassification
 
-from .Rac2Options import VictoryConditions
+from .Rac2Options import VictoryConditions, rac2_option_groups
 from . import ItemPool
 from .data import Items, Locations, Planets
 from .data.Items import EquipmentData
@@ -78,6 +78,7 @@ class Rac2Web(WebWorld):
         "setup/en",
         ["evilwb"]
     )]
+    option_groups = rac2_option_groups
 
 
 class Rac2Item(Item):
