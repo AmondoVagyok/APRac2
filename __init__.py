@@ -115,30 +115,29 @@ class Rac2World(World):
     def generate_early(self) -> None:
         # implement .yaml-less Universal Tracker support
         if getattr(self.multiworld, "generation_is_fake", False):
-            if hasattr(self.multiworld, "re_gen_passthrough"):
-                re_gen_passthrough = getattr(self.multiworld, "re_gen_passthrough")
+            re_gen_passthrough = getattr(self.multiworld, "re_gen_passthrough", {})
 
-                if "Ratchet & Clank 2" in re_gen_passthrough:
-                    slot_data = re_gen_passthrough["Ratchet & Clank 2"]
-                    self.options.death_link.value = slot_data["death_link"]
-                    self.options.starting_weapons.value = slot_data["starting_weapons"]
-                    self.options.randomize_megacorp_vendor.value = slot_data["randomize_megacorp_vendor"]
-                    self.options.randomize_gadgetron_vendor.value = slot_data["randomize_gadgetron_vendor"]
-                    self.options.exclude_very_expensive_items.value = slot_data["exclude_very_expensive_items"]
-                    self.options.skip_wupash_nebula.value = slot_data["skip_wupash_nebula"]
-                    self.options.enable_bolt_multiplier.value = slot_data["enable_bolt_multiplier"]
-                    self.options.no_revisit_reward_change.value = slot_data["no_revisit_reward_change"]
-                    self.options.no_kill_reward_degradation.value = slot_data["no_kill_reward_degradation"]
-                    self.options.free_challenge_selection.value = slot_data["free_challenge_selection"]
-                    self.options.nanotech_xp_multiplier.value = slot_data["nanotech_xp_multiplier"]
-                    self.options.weapon_xp_multiplier.value = slot_data["weapon_xp_multiplier"]
-                    self.options.extra_spaceship_challenge_locations.value = slot_data["extra_spaceship_challenge_locations"]
-                    self.options.extra_arena_challenge_locations.value = slot_data["extra_arena_challenge_locations"]
-                    self.options.extra_hoverbike_race_locations.value = slot_data["extra_hoverbike_race_locations"]
-                    self.options.extend_weapon_progression.value = slot_data["extend_weapon_progression"]
-                    self.options.glitch_logic_difficulty.value = slot_data["glitch_logic_difficulty"]
-                    self.options.victory_conditions.value = slot_data["victory_conditions"]
-                    self.options.startable_coords.value = slot_data["startable_coords"]
+            if "Ratchet & Clank 2" in re_gen_passthrough:
+                slot_data = re_gen_passthrough["Ratchet & Clank 2"]
+                self.options.death_link.value = slot_data["death_link"]
+                self.options.starting_weapons.value = slot_data["starting_weapons"]
+                self.options.randomize_megacorp_vendor.value = slot_data["randomize_megacorp_vendor"]
+                self.options.randomize_gadgetron_vendor.value = slot_data["randomize_gadgetron_vendor"]
+                self.options.exclude_very_expensive_items.value = slot_data["exclude_very_expensive_items"]
+                self.options.skip_wupash_nebula.value = slot_data["skip_wupash_nebula"]
+                self.options.enable_bolt_multiplier.value = slot_data["enable_bolt_multiplier"]
+                self.options.no_revisit_reward_change.value = slot_data["no_revisit_reward_change"]
+                self.options.no_kill_reward_degradation.value = slot_data["no_kill_reward_degradation"]
+                self.options.free_challenge_selection.value = slot_data["free_challenge_selection"]
+                self.options.nanotech_xp_multiplier.value = slot_data["nanotech_xp_multiplier"]
+                self.options.weapon_xp_multiplier.value = slot_data["weapon_xp_multiplier"]
+                self.options.extra_spaceship_challenge_locations.value = slot_data["extra_spaceship_challenge_locations"]
+                self.options.extra_arena_challenge_locations.value = slot_data["extra_arena_challenge_locations"]
+                self.options.extra_hoverbike_race_locations.value = slot_data["extra_hoverbike_race_locations"]
+                self.options.extend_weapon_progression.value = slot_data["extend_weapon_progression"]
+                self.options.glitch_logic_difficulty.value = slot_data["glitch_logic_difficulty"]
+                self.options.victory_conditions.value = slot_data["victory_conditions"]
+                self.options.startable_coords.value = slot_data["startable_coords"]
             return
 
     def get_filler_item_name(self) -> str:
