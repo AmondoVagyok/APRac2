@@ -1,4 +1,5 @@
 from typing import Optional, NamedTuple, Dict, Callable, TYPE_CHECKING, Any, Sequence
+from rule_builder.rules import Rule, True_
 from ..Logic import *
 
 if TYPE_CHECKING:
@@ -8,7 +9,7 @@ if TYPE_CHECKING:
 class LocationData(NamedTuple):
     location_id: Optional[int]
     name: str
-    access_rule: Optional[Callable[[CollectionState, int], bool]] = None
+    access_rule: Rule = True_()
     checked_flag_address: Optional[Callable[["Addresses"], int]] = None
     enable_if: Optional[Callable[[Dict[str, Any]], bool]] = None
     is_vendor: bool = False

@@ -1,4 +1,3 @@
-from .Logic import GLITCH_LOGIC_EXPERT, GLITCH_LOGIC_MEDIUM, GLITCH_LOGIC_BEGINNER
 from . import Locations
 from .Rac2Interface import Rac2Planet, Rac2Interface, PauseState, Vendor, MissingAddressError
 from .TextManager import *
@@ -10,6 +9,10 @@ from .data.RamAddresses import Addresses
 if TYPE_CHECKING:
     from .Rac2Client import Rac2Context
 
+GLITCH_LOGIC_BEGINNER = 0
+GLITCH_LOGIC_MEDIUM = 1
+GLITCH_LOGIC_HARD = 2
+GLITCH_LOGIC_EXPERT = 3
 
 def update(ctx: 'Rac2Context', ap_connected: bool):
     """Called continuously as long as a planet is loaded"""

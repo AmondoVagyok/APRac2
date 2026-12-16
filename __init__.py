@@ -6,6 +6,7 @@ import zipfile
 from importlib.resources import files
 from pathlib import Path
 
+from rule_builder.rules import Has
 from worlds.LauncherComponents import Component, SuffixIdentifier, Type, components, launch_subprocess
 import settings
 from worlds.AutoWorld import World, WebWorld
@@ -216,7 +217,7 @@ class Rac2World(World):
         if not goals:
             boss_location = self.multiworld.get_location(Locations.YEEDIL_DEFEAT_MUTATED_PROTOPET.name, self.player)
             boss_location.place_locked_item(self.create_event("Victory"))
-            self.multiworld.completion_condition[self.player] = lambda state: state.has("Victory", self.player)
+            self.set_completion_rule(Has("Victory"))
         else:
             self.multiworld.completion_condition[self.player] = lambda state: all(
                 check(state) for check in goals
