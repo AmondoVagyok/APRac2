@@ -6,7 +6,7 @@ import zipfile
 from importlib.resources import files
 from pathlib import Path
 
-from rule_builder.rules import Has
+from rule_builder.rules import Has, Rule, HasAll, And
 from worlds.LauncherComponents import Component, SuffixIdentifier, Type, components, launch_subprocess
 import settings
 from worlds.AutoWorld import World, WebWorld
@@ -181,24 +181,20 @@ class Rac2World(World):
 
         self.multiworld.itempool += items_to_add
 
-    def get_mutated_protopet_victory_condition(self) -> Any:
+    def get_mutated_protopet_victory_condition(self) -> Rule:
         location_name = Locations.YEEDIL_DEFEAT_MUTATED_PROTOPET.name
         boss_location = self.multiworld.get_location(location_name, self.player)
         boss_location.place_locked_item(self.create_event(location_name))
-        return lambda state, p=self.player, ev=location_name: state.has(ev, p)
+        return Has(location_name)
 
-    def get_all_platinum_bolts_victory_condition(self) -> Any:
-        return lambda state: state.has(Items.PLATINUM_BOLT.name, self.player, 40)
+    def get_all_platinum_bolts_victory_condition(self) -> Rule:
+        return Has(Items.PLATINUM_BOLT.name, 40)
 
-    def get_all_weapons_victory_condition(self) -> Any:
-        return lambda state: all(
-            state.has(item.name, self.player) for item in Items.LV1_WEAPONS
-        )
+    def get_all_weapons_victory_condition(self) -> Rule:
+        return HasAll(*(item.name for item in Items.LV1_WEAPONS))
 
-    def get_all_gadgets_victory_condition(self) -> Any:
-        return lambda state: all(
-            state.has(item.name, self.player) for item in Items.EQUIPMENT
-        )
+    def get_all_gadgets_victory_condition(self) -> Rule:
+        return HasAll(*(item.name for item in Items.EQUIPMENT))
 
     def set_rules(self) -> None:
         goals_options = self.options.victory_conditions
@@ -219,9 +215,7 @@ class Rac2World(World):
             boss_location.place_locked_item(self.create_event("Victory"))
             self.set_completion_rule(Has("Victory"))
         else:
-            self.multiworld.completion_condition[self.player] = lambda state: all(
-                check(state) for check in goals
-            )
+            self.set_completion_rule(And(*goals))
 
     def generate_output(self, output_directory: str) -> None:
         aprac2 = Rac2ProcedurePatch(player=self.player, player_name=self.multiworld.get_player_name(self.player))
