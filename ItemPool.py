@@ -4,7 +4,7 @@ from BaseClasses import ItemClassification, Item
 
 from .data import Items, Locations
 from .data.Items import CoordData, EquipmentData, ProgressiveUpgradeData, ItemData
-from .Logic import GLITCH_LOGIC_MEDIUM
+from .Logic import GLITCH_LOGIC_MEDIUM, GLITCH_LOGIC_EXPERT
 from .Rac2Options import Rac2Options, StartableCoords, StartingWeapons, VictoryConditions
 
 if TYPE_CHECKING:
@@ -13,6 +13,8 @@ if TYPE_CHECKING:
 
 def get_classification(item: ItemData, options: Rac2Options = None) -> ItemClassification:
     if options is not None:
+        if options.glitch_logic_difficulty >= GLITCH_LOGIC_EXPERT and item == Items.HOVERBOMB_GUN:
+            return ItemClassification.progression
         if options.glitch_logic_difficulty >= GLITCH_LOGIC_MEDIUM and item == Items.CHARGE_BOOTS:
             return ItemClassification.progression
         if (options.extra_arena_challenge_locations
