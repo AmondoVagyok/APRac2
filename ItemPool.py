@@ -127,10 +127,16 @@ def create_equipment(world: "Rac2World") -> list["Item"]:
     if world.options.randomize_megacorp_vendor:
         equipment_to_add += [i for i in Items.MEGACORP_VENDOR_WEAPONS if i not in world.starting_weapons]
     else:
-        mapping: list[tuple[Locations.LocationData, Items.WeaponData]] = zip(Locations.MEGACORP_VENDOR_LOCATIONS, Items.MEGACORP_VENDOR_WEAPONS)
+        vendor_locations = Locations.MEGACORP_VENDOR_LOCATIONS
+        vendor_weapons = Items.MEGACORP_VENDOR_WEAPONS
+        mapping: list[tuple[Locations.LocationData, Items.WeaponData]] = zip(vendor_locations, vendor_weapons)
         for loc, item in mapping:
             location = world.multiworld.get_location(loc.name, world.player)
             location.place_locked_item(world.create_item(item.name))
+
+        # Clank Zapper has no vanilla Megacorp vendor location.
+        # Keep any unmatched vendor weapons in the shuffled pool.
+        equipment_to_add += vendor_weapons[len(vendor_locations):]
 
     # Misc Weapons
     equipment_to_add += [Items.SHEEPINATOR]
