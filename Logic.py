@@ -3,6 +3,12 @@ from rule_builder.rules import Has, HasAny
 from .data import Items
 from .Rac2Options import RandomizeMegacorpVendor, GlitchLogicDifficulty
 
+# Glitch logic constants
+GLITCH_LOGIC_BEGINNER = 0
+GLITCH_LOGIC_MEDIUM = 1
+GLITCH_LOGIC_HARD = 2
+GLITCH_LOGIC_EXPERT = 3
+
 # Filters
 glitch_logic_ge_medium = OptionFilter(GlitchLogicDifficulty,GlitchLogicDifficulty.option_medium, "ge")
 glitch_logic_ge_hard = OptionFilter(GlitchLogicDifficulty,GlitchLogicDifficulty.option_hard, "ge")

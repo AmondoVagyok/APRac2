@@ -5,14 +5,10 @@ from BaseClasses import ItemClassification, Item
 from .data import Items, Locations
 from .data.Items import CoordData, EquipmentData, ProgressiveUpgradeData, ItemData
 from .Rac2Options import Rac2Options, StartableCoords, StartingWeapons, VictoryConditions
+from .Logic import GLITCH_LOGIC_MEDIUM, GLITCH_LOGIC_EXPERT
 
 if TYPE_CHECKING:
     from . import Rac2World
-
-GLITCH_LOGIC_BEGINNER = 0
-GLITCH_LOGIC_MEDIUM = 1
-GLITCH_LOGIC_HARD = 2
-GLITCH_LOGIC_EXPERT = 3
 
 def get_classification(item: ItemData, options: Rac2Options = None) -> ItemClassification:
     if options is not None:

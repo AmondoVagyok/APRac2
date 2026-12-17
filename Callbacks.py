@@ -5,14 +5,10 @@ from .data import Items, Planets
 from .data.Items import EquipmentData
 from .data.Locations import LocationData
 from .data.RamAddresses import Addresses
+from .Logic import GLITCH_LOGIC_BEGINNER, GLITCH_LOGIC_MEDIUM, GLITCH_LOGIC_EXPERT
 
 if TYPE_CHECKING:
     from .Rac2Client import Rac2Context
-
-GLITCH_LOGIC_BEGINNER = 0
-GLITCH_LOGIC_MEDIUM = 1
-GLITCH_LOGIC_HARD = 2
-GLITCH_LOGIC_EXPERT = 3
 
 def update(ctx: 'Rac2Context', ap_connected: bool):
     """Called continuously as long as a planet is loaded"""
